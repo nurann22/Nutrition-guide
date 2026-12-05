@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الجيب السريع: بوابات العبور الثلاث | The 3-Gate Plate Filter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              DEFAULT: '#6B8E78',
+              deep: '#4A6B57',
+              light: '#EEF3EF',
+              border: '#DDE7E0'
+            },
+            beige: {
+              DEFAULT: '#FAF7F2',
+              soft: '#F2ECE1',
+              border: '#E6DEC8',
+              warm: '#DFD5BE'
+            },
+            amberSoft: {
+              DEFAULT: '#C87D4B',
+              light: '#FDF3EC',
+              border: '#ECC7AD'
+            },
+            coralSoft: {
+              DEFAULT: '#B85450',
+              light: '#FDF0EF',
+              border: '#E8B8B6'
+            },
+            cream: '#FFFDF9',
+            charcoal: '#2C3530'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html[lang="ar"] body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #FAF7F2;
+      color: #2C3530;
+    }
+
+    .pocket-card {
+      background-color: #FFFDF9;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pocket-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(44, 53, 48, 0.14);
+      border-color: #6B8E78;
+    }
+
+    .fade-in-panel {
+      animation: fadePanel 0.22s ease-out;
+    }
+
+    @keyframes fadePanel {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input[type="range"].sage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E6DEC8;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].sage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #6B8E78;
+      border: 3px solid #FFFDF9;
+      box-shadow: 0 2px 6px rgba(44, 53, 48, 0.25);
+      cursor: pointer;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #2C3530 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .pocket-card {
+        background: #FFFDF9 !important;
+        border: 1.25px solid #E6DEC8 !important;
+        box-shadow: none !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sage/20 selection:text-charcoal">
+  <div class="print-container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- الترويسة الرئيسية المختصرة مع مخطط تدفق البوابات الثلاث -->
+    <header class="bg-sage-light border border-sage-border rounded-2xl p-4 sm:p-6 shadow-xs mb-5 print-break-avoid">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 bg-cream border border-beige-border text-sage-deep text-xs font-extrabold px-3 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span id="uiHeaderBadge">دليل بصري سريع • التثقيف التغذوي العلاجي</span>
+          </div>
+          <h1 id="uiMainTitle" class="text-2xl sm:text-3xl font-extrabold text-charcoal leading-snug">
+            دليل الجيب السريع: بوابات العبور الثلاث للأطباق المحلية
+          </h1>
+          <p id="uiSubtitle" class="text-xs sm:text-sm text-charcoal/85 font-semibold max-w-2xl"></p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="headerAddDishBtn"
+            class="inline-flex items-center justify-center gap-1.5 bg-sage-deep hover:bg-charcoal active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span id="uiHeaderAddBtnText">+ إضافة وجبة</span>
+          </button>
+
+          <button
+            type="button"
+            id="langToggleBtn"
+            aria-label="Switch language between Arabic and English"
+            class="inline-flex items-center justify-center gap-1.5 bg-cream hover:bg-beige-soft active:scale-[0.99] text-sage-deep border-2 border-sage font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+            <span id="langToggleLabel">English</span>
+          </button>
+
+          <button
+            type="button"
+            id="globalPrintBtn"
+            class="inline-flex items-center justify-center gap-1.5 bg-sage hover:bg-sage-deep active:scale-[0.99] text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span id="uiPrintBtnText">طباعة / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- مخطط بصري لتدفق البوابات الثلاث -->
+      <div class="mt-4 pt-3.5 border-t border-sage-border">
+        <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-2 text-center">
+          <!-- بوابة 1: الطحال -->
+          <button type="button" data-jump-page="spleen" class="md:col-span-3 bg-cream hover:bg-beige-soft border border-beige-border hover:border-sage rounded-xl p-2.5 flex items-center gap-2.5 text-start transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-sage-light border border-sage-border flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-sage-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.97-3.05 8.85-7 10-3.95-1.15-7-5.03-7-10V6l7-3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div id="flowG1Title" class="text-xs font-extrabold text-sage-deep truncate">1. بوابة الطحال</div>
+              <div id="flowG1Sub" class="text-[11px] font-semibold text-charcoal/80 truncate">درع الأمان الميكروبي</div>
+            </div>
+          </button>
+
+          <!-- سهم 1 -->
+          <div class="hidden md:flex md:col-span-1 justify-center text-sage font-extrabold">
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </div>
+
+          <!-- بوابة 2: المرارة -->
+          <button type="button" data-jump-page="gallbladder" class="md:col-span-3 bg-cream hover:bg-beige-soft border border-beige-border hover:border-sage rounded-xl p-2.5 flex items-center gap-2.5 text-start transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-amberSoft-light border border-amberSoft-border flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-amberSoft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c-3.5 4.5-6 7.5-6 10.5a6 6 0 1012 0c0-3-2.5-6-6-10.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a2.5 2.5 0 002.5 2.5" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div id="flowG2Title" class="text-xs font-extrabold text-amberSoft truncate">2. بوابة المرارة</div>
+              <div id="flowG2Sub" class="text-[11px] font-semibold text-charcoal/80 truncate">انسيابية الدهون والعصارة</div>
+            </div>
+          </button>
+
+          <!-- سهم 2 -->
+          <div class="hidden md:flex md:col-span-1 justify-center text-sage font-extrabold">
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </div>
+
+          <!-- بوابة 3: البنكرياس -->
+          <button type="button" data-jump-page="pancreas" class="md:col-span-3 bg-cream hover:bg-beige-soft border border-beige-border hover:border-sage rounded-xl p-2.5 flex items-center gap-2.5 text-start transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-sage-light border border-sage-border flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-sage-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="8.5" />
+                <path stroke-linecap="round" d="M12 3.5v8.5l6 6" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div id="flowG3Title" class="text-xs font-extrabold text-sage-deep truncate">3. بوابة البنكرياس</div>
+              <div id="flowG3Sub" class="text-[11px] font-semibold text-charcoal/80 truncate">النشويات والسكر والإنزيمات</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط التنقل الرئيسي (5 صفحات تفاعلية) -->
+    <nav id="mainNav" aria-label="Navigation" class="no-print bg-beige-soft border border-beige-border rounded-2xl p-2 mb-5 shadow-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-page="overview" id="tab-overview" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sage text-white shadow-xs cursor-pointer"></button>
+        <button type="button" role="tab" aria-selected="false" data-page="spleen" id="tab-spleen" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        <button type="button" role="tab" aria-selected="false" data-page="gallbladder" id="tab-gallbladder" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        <button type="button" role="tab" aria-selected="false" data-page="pancreas" id="tab-pancreas" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        <button type="button" role="tab" aria-selected="false" data-page="family" id="tab-family" class="tab-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 1: نظرة شاملة والأطباق -->
+    <!-- ========================================================= -->
+    <section id="page-overview" class="page-section fade-in-panel space-y-5">
+      <div class="no-print bg-beige-soft border border-beige-border rounded-2xl p-4 space-y-3 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- فلتر الحالة: الكل / آمن / يحتاج تعديل / وجباتي -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group">
+            <span id="ovFilterStatusLabel" class="text-xs font-extrabold text-charcoal/80 me-1"></span>
+            <button type="button" data-overview-safety="all" id="ovSafetyAll" class="ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer"></button>
+            <button type="button" data-overview-safety="safe" id="ovSafetySafe" class="ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+            <button type="button" data-overview-safety="modify" id="ovSafetyModify" class="ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+            <button type="button" data-overview-safety="my-meals" id="ovSafetyMyMeals" class="ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          </div>
+
+          <!-- حقل البحث الفوري + زر إضافة وجبة -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="relative flex-1 sm:w-64">
+              <input
+                type="search"
+                id="overviewSearchInput"
+                class="w-full bg-cream border border-beige-border focus:border-sage focus:ring-2 focus:ring-sage/25 rounded-xl py-2 px-9 text-xs sm:text-sm text-charcoal placeholder:text-charcoal/50 outline-none"
+              />
+              <svg class="w-4 h-4 text-sage absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              id="overviewAddDishBtn"
+              class="inline-flex items-center justify-center gap-1.5 bg-sage hover:bg-sage-deep text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span id="ovAddDishBtnText">+ إضافة وجبة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- فلتر التصنيف: الكل / رئيسي / سناك-جانبي -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-beige-border">
+          <div class="flex flex-wrap items-center gap-1.5" role="group">
+            <span id="ovFilterMealLabel" class="text-xs font-extrabold text-charcoal/80 me-1"></span>
+            <button type="button" data-overview-meal="all" id="ovMealAll" class="ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-white cursor-pointer"></button>
+            <button type="button" data-overview-meal="main" id="ovMealMain" class="ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+            <button type="button" data-overview-meal="snack" id="ovMealSnack" class="ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="overviewCountLabel" class="text-xs font-extrabold text-sage-deep"></span>
+            <button type="button" id="overviewResetBtn" class="text-xs font-bold text-sage underline hover:text-charcoal cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شبكة البطاقات المصورة -->
+      <div id="overviewDishesGrid" class="print-cards-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- رسالة عدم وجود نتائج -->
+      <div id="overviewEmptyState" class="hidden bg-cream border border-beige-border rounded-2xl p-8 text-center">
+        <p id="ovEmptyTitle" class="font-extrabold text-lg text-charcoal mb-1"></p>
+        <p id="ovEmptyDesc" class="text-xs sm:text-sm text-charcoal/75 mb-4"></p>
+        <button type="button" id="overviewEmptyResetBtn" class="bg-sage hover:bg-sage-deep text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer"></button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 2: بوابة الطحال (الأمان الميكروبي) -->
+    <!-- ========================================================= -->
+    <section id="page-spleen" class="page-section hidden fade-in-panel space-y-5">
+      <div class="bg-cream border border-sage-border rounded-2xl p-5 shadow-xs">
+        <div class="flex flex-col md:flex-row items-center gap-5">
+          <div class="w-24 h-24 rounded-2xl bg-sage-light border border-sage-border flex items-center justify-center shrink-0">
+            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L52 14V30C52 44.5 43.5 54.5 32 58C20.5 54.5 12 44.5 12 30V14L32 6Z" fill="#DCE8DF" stroke="#4A6B57" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M23 32L29 38L42 25" stroke="#6B8E78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="48" cy="16" r="5" fill="#C87D4B"/>
+              <path d="M46 16H50M48 14V18" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="flex-1 space-y-3 text-center md:text-start">
+            <div>
+              <span id="spBadge" class="inline-block text-xs font-extrabold bg-sage-light text-sage-deep px-3 py-0.5 rounded-full mb-1"></span>
+              <h2 id="spHeading" class="text-lg sm:text-xl font-extrabold text-charcoal"></h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="bg-beige-soft border border-beige-border rounded-xl p-2.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-sage text-white flex items-center justify-center font-extrabold text-xs shrink-0">100°</span>
+                <span id="spRule1" class="text-xs font-bold text-charcoal"></span>
+              </div>
+              <div class="bg-beige-soft border border-beige-border rounded-xl p-2.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-sage text-white flex items-center justify-center font-extrabold text-xs shrink-0">✓</span>
+                <span id="spRule2" class="text-xs font-bold text-charcoal"></span>
+              </div>
+              <div class="bg-coralSoft-light border border-coralSoft-border rounded-xl p-2.5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-coralSoft text-white flex items-center justify-center font-extrabold text-xs shrink-0">✕</span>
+                <span id="spRule3" class="text-xs font-bold text-coralSoft"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قائمة التحقق التفاعلية لسلامة الغذاء -->
+      <div class="no-print bg-beige-soft border border-beige-border rounded-2xl p-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 id="spChecklistTitle" class="text-sm sm:text-base font-extrabold text-charcoal"></h3>
+          <div class="flex items-center gap-3">
+            <span id="spleenChecklistProgress" class="text-xs font-extrabold bg-sage-light text-sage-deep border border-sage-border px-3 py-1 rounded-xl"></span>
+            <button type="button" id="resetChecklistBtn" class="text-xs font-bold text-sage underline hover:text-charcoal cursor-pointer"></button>
+          </div>
+        </div>
+        <div id="spleenChecklistContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- فلاتر تقييم بوابة الطحال -->
+      <div class="no-print bg-cream border border-beige-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" role="group">
+          <span id="spFilterLabel" class="text-xs font-extrabold text-charcoal/80 me-1"></span>
+          <button type="button" data-spleen-filter="all" id="spFilterAll" class="sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer"></button>
+          <button type="button" data-spleen-filter="safe" id="spFilterSafe" class="sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-spleen-filter="conditional" id="spFilterCond" class="sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-spleen-filter="high-caution" id="spFilterCaution" class="sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        </div>
+        <span id="spleenCountLabel" class="text-xs font-extrabold text-sage-deep"></span>
+      </div>
+
+      <div id="spleenDishesGrid" class="print-cards-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 3: بوابة المرارة (انسيابية الدهون) -->
+    <!-- ========================================================= -->
+    <section id="page-gallbladder" class="page-section hidden fade-in-panel space-y-5">
+      <div class="bg-cream border border-beige-border rounded-2xl p-5 shadow-xs">
+        <div class="flex flex-col md:flex-row items-center gap-5 mb-4">
+          <div class="w-24 h-24 rounded-2xl bg-amberSoft-light border border-amberSoft-border flex items-center justify-center shrink-0">
+            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10C22 23 16 31 16 40C16 48.8 23.2 56 32 56C40.8 56 48 48.8 48 40C48 31 42 23 32 10Z" fill="#FBE5D4" stroke="#C87D4B" stroke-width="3"/>
+              <path d="M25 41C25 44.9 28.1 48 32 48" stroke="#C87D4B" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="28" r="2.5" fill="#6B8E78"/>
+              <circle cx="32" cy="35" r="2.5" fill="#6B8E78"/>
+            </svg>
+          </div>
+
+          <div class="flex-1 space-y-2 text-center md:text-start">
+            <span id="gbBadge" class="inline-block text-xs font-extrabold bg-amberSoft-light text-amberSoft border border-amberSoft-border px-3 py-0.5 rounded-full"></span>
+            <h2 id="gbHeading" class="text-lg sm:text-xl font-extrabold text-charcoal"></h2>
+            <p id="gbDesc" class="text-xs sm:text-sm text-charcoal/85 font-medium"></p>
+          </div>
+        </div>
+
+        <!-- مقياس العبء الدهني التفاعلي (Interactive Fat-Load Slider/Meter) -->
+        <div class="no-print bg-beige-soft border border-beige-border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="fatLoadSlider" id="gbSimTitle" class="font-extrabold text-xs sm:text-sm text-charcoal"></label>
+            <span id="gbFatMeterScore" class="text-xs font-extrabold px-3 py-1 rounded-full bg-cream border border-beige-border text-sage-deep"></span>
+          </div>
+
+          <div class="bg-cream border border-beige-border rounded-xl p-3.5 space-y-2">
+            <input
+              type="range"
+              id="fatLoadSlider"
+              min="1"
+              max="3"
+              step="1"
+              value="1"
+              class="w-full sage-slider"
+            />
+            <div class="flex justify-between text-[11px] font-extrabold text-charcoal/80 pt-1">
+              <span id="gbSliderTick1"></span>
+              <span id="gbSliderTick2"></span>
+              <span id="gbSliderTick3"></span>
+            </div>
+          </div>
+
+          <div id="fatMeterFeedback" class="rounded-xl p-3 text-xs sm:text-sm text-charcoal leading-relaxed border"></div>
+        </div>
+      </div>
+
+      <!-- فلاتر تقييم بوابة المرارة -->
+      <div class="no-print bg-cream border border-beige-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" role="group">
+          <span id="gbFilterLabel" class="text-xs font-extrabold text-charcoal/80 me-1"></span>
+          <button type="button" data-gall-filter="all" id="gbFilterAll" class="gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer"></button>
+          <button type="button" data-gall-filter="light" id="gbFilterLight" class="gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-gall-filter="moderate" id="gbFilterMod" class="gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-gall-filter="high" id="gbFilterHigh" class="gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        </div>
+        <span id="gallCountLabel" class="text-xs font-extrabold text-sage-deep"></span>
+      </div>
+
+      <div id="gallDishesGrid" class="print-cards-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 4: بوابة البنكرياس (السكر والإنزيمات) -->
+    <!-- ========================================================= -->
+    <section id="page-pancreas" class="page-section hidden fade-in-panel space-y-5">
+      <div class="bg-cream border border-sage-border rounded-2xl p-5 shadow-xs">
+        <div class="flex flex-col md:flex-row items-center gap-5 mb-4">
+          <div class="w-24 h-24 rounded-2xl bg-sage-light border border-sage-border flex items-center justify-center shrink-0">
+            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="22" fill="#FFFDF9" stroke="#4A6B57" stroke-width="3"/>
+              <path d="M32 10V32L48 47" stroke="#6B8E78" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 32L14 44" stroke="#6B8E78" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="23" r="4" fill="#84A588"/>
+              <circle cx="40" cy="25" r="3.5" fill="#C87D4B"/>
+              <circle cx="31" cy="43" r="3.5" fill="#E0B689"/>
+            </svg>
+          </div>
+
+          <div class="flex-1 space-y-2 text-center md:text-start">
+            <span id="pnBadge" class="inline-block text-xs font-extrabold bg-sage-light text-sage-deep px-3 py-0.5 rounded-full"></span>
+            <h2 id="pnHeading" class="text-lg sm:text-xl font-extrabold text-charcoal"></h2>
+            <p id="pnDesc" class="text-xs sm:text-sm text-charcoal/85 font-medium"></p>
+          </div>
+        </div>
+
+        <!-- محاكي الطبق الصغير وتوقيت الإنزيمات -->
+        <div class="no-print bg-beige-soft border border-beige-border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="pnSimTitle" class="font-extrabold text-xs sm:text-sm text-charcoal"></h3>
+            <span id="pnSimHint" class="text-[11px] font-bold text-sage-deep"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <label for="simCarbsSelect" id="pnCarbsLabel" class="block text-xs font-extrabold text-charcoal mb-1"></label>
+              <select id="simCarbsSelect" class="w-full bg-beige border border-beige-border rounded-lg p-2 text-xs font-bold text-charcoal outline-none focus:border-sage">
+                <option value="small" id="optCarbsSmall"></option>
+                <option value="medium" id="optCarbsMed"></option>
+                <option value="large" id="optCarbsLarge"></option>
+              </select>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <label for="simProteinSelect" id="pnProtLabel" class="block text-xs font-extrabold text-charcoal mb-1"></label>
+              <select id="simProteinSelect" class="w-full bg-beige border border-beige-border rounded-lg p-2 text-xs font-bold text-charcoal outline-none focus:border-sage">
+                <option value="present" id="optProtPresent"></option>
+                <option value="low" id="optProtLow"></option>
+              </select>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <label for="simVegSelect" id="pnVegLabel" class="block text-xs font-extrabold text-charcoal mb-1"></label>
+              <select id="simVegSelect" class="w-full bg-beige border border-beige-border rounded-lg p-2 text-xs font-bold text-charcoal outline-none focus:border-sage">
+                <option value="cooked" id="optVegCooked"></option>
+                <option value="raw" id="optVegRaw"></option>
+              </select>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <label for="simEnzymeSelect" id="pnEnzLabel" class="block text-xs font-extrabold text-charcoal mb-1"></label>
+              <select id="simEnzymeSelect" class="w-full bg-beige border border-beige-border rounded-lg p-2 text-xs font-bold text-charcoal outline-none focus:border-sage">
+                <option value="first-bite" id="optEnzFirst"></option>
+                <option value="forgotten" id="optEnzForgot"></option>
+              </select>
+            </div>
+          </div>
+
+          <div id="plateSimulatorResult" class="rounded-xl p-3 text-xs sm:text-sm text-charcoal leading-relaxed border"></div>
+        </div>
+      </div>
+
+      <!-- فلاتر تقييم بوابة البنكرياس -->
+      <div class="no-print bg-cream border border-beige-border rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" role="group">
+          <span id="pnFilterLabel" class="text-xs font-extrabold text-charcoal/80 me-1"></span>
+          <button type="button" data-panc-filter="all" id="pnFilterAll" class="pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer"></button>
+          <button type="button" data-panc-filter="stable" id="pnFilterStable" class="pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-panc-filter="portion" id="pnFilterPortion" class="pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+          <button type="button" data-panc-filter="enzymes" id="pnFilterEnz" class="pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"></button>
+        </div>
+        <span id="pancCountLabel" class="text-xs font-extrabold text-sage-deep"></span>
+      </div>
+
+      <div id="pancDishesGrid" class="print-cards-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 5: دليل الأسرة والطباعة ورمز QR -->
+    <!-- ========================================================= -->
+    <section id="page-family" class="page-section hidden fade-in-panel space-y-5">
+      <div class="bg-cream border border-beige-border rounded-2xl p-5 shadow-xs print-break-avoid">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sage-light border border-sage-border text-sage-deep flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <div class="space-y-2.5 flex-1">
+            <h2 id="famTitle" class="text-lg sm:text-xl font-extrabold text-charcoal"></h2>
+            <p id="famIntro" class="text-xs sm:text-sm text-charcoal/85 font-medium"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div class="bg-beige-soft border border-beige-border rounded-xl p-3">
+                <div id="famStep1Title" class="font-extrabold text-xs text-sage-deep mb-0.5"></div>
+                <p id="famStep1Desc" class="text-xs text-charcoal/85"></p>
+              </div>
+              <div class="bg-beige-soft border border-beige-border rounded-xl p-3">
+                <div id="famStep2Title" class="font-extrabold text-xs text-sage-deep mb-0.5"></div>
+                <p id="famStep2Desc" class="text-xs text-charcoal/85"></p>
+              </div>
+              <div class="bg-beige-soft border border-beige-border rounded-xl p-3">
+                <div id="famStep3Title" class="font-extrabold text-xs text-sage-deep mb-0.5"></div>
+                <p id="famStep3Desc" class="text-xs text-charcoal/85"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- علامات الإنذار الطبية -->
+      <div class="bg-coralSoft-light/75 border-2 border-coralSoft-border rounded-2xl p-5 shadow-xs print-break-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-charcoal flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-coralSoft text-white text-xs flex items-center justify-center font-bold">!</span>
+            <span id="redFlagTitle"></span>
+          </h3>
+          <span id="redFlagBadge" class="text-xs font-extrabold bg-cream border border-coralSoft-border text-coralSoft px-3 py-0.5 rounded-full"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-cream border border-coralSoft-border rounded-xl p-3">
+            <div id="rf1Title" class="font-extrabold text-coralSoft mb-1"></div>
+            <p id="rf1Desc" class="text-charcoal/85"></p>
+          </div>
+          <div class="bg-cream border border-amberSoft-border rounded-xl p-3">
+            <div id="rf2Title" class="font-extrabold text-amberSoft mb-1"></div>
+            <p id="rf2Desc" class="text-charcoal/85"></p>
+          </div>
+          <div class="bg-cream border border-amberSoft-border rounded-xl p-3">
+            <div id="rf3Title" class="font-extrabold text-amberSoft mb-1"></div>
+            <p id="rf3Desc" class="text-charcoal/85"></p>
+          </div>
+          <div class="bg-cream border border-coralSoft-border rounded-xl p-3">
+            <div id="rf4Title" class="font-extrabold text-coralSoft mb-1"></div>
+            <p id="rf4Desc" class="text-charcoal/85"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم مشاركة البوابة ورمز QR Code التلقائي -->
+      <div class="bg-sage-light/70 border border-sage-border rounded-2xl p-5 shadow-xs print-break-avoid">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+          <div class="space-y-2 flex-1 w-full">
+            <div class="inline-flex items-center gap-2 bg-cream border border-sage-border text-sage-deep text-xs font-extrabold px-3 py-0.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span id="qrBadge"></span>
+            </div>
+            <h3 id="qrSectionTitle" class="text-base sm:text-lg font-extrabold text-charcoal"></h3>
+            <p id="qrSectionDesc" class="text-xs text-charcoal/85 leading-relaxed"></p>
+
+            <div class="no-print space-y-1.5 pt-1">
+              <label for="qrUrlInput" id="qrInputLabel" class="block text-xs font-extrabold text-sage-deep"></label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="url"
+                  id="qrUrlInput"
+                  dir="ltr"
+                  class="flex-1 bg-cream border border-beige-border focus:border-sage focus:ring-2 focus:ring-sage/25 rounded-xl px-3 py-2 text-xs font-mono text-charcoal outline-none"
+                />
+                <button
+                  type="button"
+                  id="qrResetCurrentBtn"
+                  class="bg-beige-soft hover:bg-beige-warm text-charcoal border border-beige-border font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shrink-0 transition"
+                ></button>
+              </div>
+              <p id="qrLocalHint" class="text-[11px] text-amberSoft font-semibold"></p>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl px-3 py-1.5 text-[11px] font-mono text-charcoal/85 break-all" dir="ltr" id="qrActiveUrlDisplay"></div>
+
+            <div class="no-print flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                id="downloadQrBtn"
+                class="inline-flex items-center justify-center gap-1.5 bg-sage hover:bg-sage-deep text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span id="downloadQrBtnText"></span>
+              </button>
+
+              <button
+                type="button"
+                id="copyQrUrlBtn"
+                class="inline-flex items-center justify-center gap-1.5 bg-cream hover:bg-beige-soft text-sage-deep border border-sage-border font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer"
+              >
+                <span id="copyQrUrlBtnText"></span>
+              </button>
+              <span id="qrActionStatus" class="text-xs font-extrabold text-sage-deep"></span>
+            </div>
+          </div>
+
+          <div class="bg-cream border-2 border-sage-border rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 shadow-xs shrink-0">
+            <canvas id="portalQrCanvas" width="172" height="172" class="rounded-lg"></canvas>
+            <span id="qrScanCaption" class="text-[11px] font-extrabold text-sage-deep text-center"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ملخص جدول الجيب القابل للطباعة السريعة -->
+      <div class="bg-cream border border-beige-border rounded-2xl p-5 shadow-xs print-break-avoid">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 id="summaryTableTitle" class="text-base sm:text-lg font-extrabold text-charcoal"></h3>
+            <p id="summaryTableSub" class="text-xs text-charcoal/75"></p>
+          </div>
+          <button
+            type="button"
+            id="familyPrintBtn"
+            class="no-print inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-deep text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl cursor-pointer"
+          >
+            <span id="familyPrintBtnText"></span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-start border-collapse text-xs">
+            <thead>
+              <tr class="bg-sage-light text-sage-deep border-b border-sage-border">
+                <th class="p-2.5 font-extrabold">#</th>
+                <th id="thDish" class="p-2.5 font-extrabold"></th>
+                <th id="thSpleen" class="p-2.5 font-extrabold"></th>
+                <th id="thGall" class="p-2.5 font-extrabold"></th>
+                <th id="thPanc" class="p-2.5 font-extrabold"></th>
+                <th id="thMod" class="p-2.5 font-extrabold"></th>
+              </tr>
+            </thead>
+            <tbody id="summaryPocketTableBody" class="divide-y divide-beige-soft"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-6 text-center text-[11px] text-charcoal/70 font-medium print-break-avoid">
+      <p id="medicalDisclaimerText"></p>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- النافذة المنبثقة 1: تفاصيل الطبق الكاملة -->
+  <!-- ========================================================= -->
+  <div
+    id="dishDetailModal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/55 backdrop-blur-[1px] p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalDishTitle"
+  >
+    <div class="bg-cream border border-beige-border rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-xl fade-in-panel">
+      <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-beige-soft">
+        <div class="flex items-center gap-3">
+          <div id="modalDishIllustration" class="w-14 h-14 rounded-2xl bg-sage-light/70 border border-sage-border flex items-center justify-center shrink-0"></div>
+          <div>
+            <span id="modalDishCategory" class="inline-block text-xs font-bold text-sage-deep bg-beige-soft px-2.5 py-0.5 rounded-full mb-1"></span>
+            <h3 id="modalDishTitle" class="text-base sm:text-lg font-extrabold text-charcoal leading-snug"></h3>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-xl bg-beige-soft hover:bg-sage-light text-charcoal font-bold flex items-center justify-center cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modalDishBody" class="mt-4 space-y-2.5 text-xs sm:text-sm"></div>
+
+      <div class="mt-5 pt-3.5 border-t border-beige-soft flex items-center justify-between gap-2">
+        <span id="modalEscHint" class="text-[11px] text-charcoal/70"></span>
+        <button
+          type="button"
+          id="closeModalFooterBtn"
+          class="bg-sage hover:bg-sage-deep text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl cursor-pointer"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- النافذة المنبثقة 2: إضافة وجبة من عندك (+ Add Custom Meal) -->
+  <!-- ========================================================= -->
+  <div
+    id="addDishModal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/55 backdrop-blur-[1px] p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addModalHeading"
+  >
+    <div class="bg-cream border border-beige-border rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 shadow-xl fade-in-panel">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-beige-soft">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-sage-light border border-sage-border text-sage-deep flex items-center justify-center font-extrabold text-lg">+</span>
+          <div>
+            <h3 id="addModalHeading" class="text-base sm:text-lg font-extrabold text-charcoal"></h3>
+            <p id="addModalSub" class="text-[11px] text-charcoal/75"></p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="closeAddModalBtn"
+          class="w-9 h-9 rounded-xl bg-beige-soft hover:bg-sage-light text-charcoal font-bold flex items-center justify-center cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="addDishForm" class="mt-4 space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="customNameAr" id="lblCustomNameAr" class="block font-extrabold text-charcoal mb-1"></label>
+            <input
+              type="text"
+              id="customNameAr"
+              required
+              class="w-full bg-beige border border-beige-border focus:border-sage rounded-xl px-3 py-2 text-xs sm:text-sm text-charcoal outline-none"
+            />
+          </div>
+          <div>
+            <label for="customNameEn" id="lblCustomNameEn" class="block font-extrabold text-charcoal mb-1"></label>
+            <input
+              type="text"
+              id="customNameEn"
+              dir="ltr"
+              class="w-full bg-beige border border-beige-border focus:border-sage rounded-xl px-3 py-2 text-xs sm:text-sm text-charcoal outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="customMealType" id="lblCustomMealType" class="block font-extrabold text-charcoal mb-1"></label>
+          <select id="customMealType" class="w-full bg-beige border border-beige-border focus:border-sage rounded-xl px-3 py-2 text-xs font-bold text-charcoal outline-none">
+            <option value="main" id="optCustomMain"></option>
+            <option value="snack" id="optCustomSnack"></option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="customIngredients" id="lblCustomIngredients" class="block font-extrabold text-charcoal"></label>
+            <button type="button" id="clearIngredientsBtn" class="text-[11px] font-bold text-sage underline hover:text-charcoal cursor-pointer"></button>
+          </div>
+          <textarea
+            id="customIngredients"
+            rows="2"
+            required
+            class="w-full bg-beige border border-beige-border focus:border-sage rounded-xl px-3 py-2 text-xs sm:text-sm text-charcoal outline-none resize-none"
+          ></textarea>
+
+          <div>
+            <span id="lblQuickChips" class="block text-[11px] font-bold text-charcoal/75 mb-1.5"></span>
+            <div id="ingredientChipsContainer" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- معاينة التقييم التلقائي المفصّل حسب المكونات -->
+        <div class="bg-sage-light/70 border border-sage-border rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sage-deep flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+              <span id="lblAutoEvalTitleText"></span>
+            </span>
+            <span id="liveOverallBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span id="liveSpTitle" class="text-[11px] font-extrabold text-charcoal/80"></span>
+                <span id="liveSpBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md"></span>
+              </div>
+              <p id="liveSpText" class="text-[11px] text-charcoal/85 leading-snug"></p>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span id="liveGbTitle" class="text-[11px] font-extrabold text-charcoal/80"></span>
+                <span id="liveGbBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md"></span>
+              </div>
+              <p id="liveGbText" class="text-[11px] text-charcoal/85 leading-snug"></p>
+            </div>
+
+            <div class="bg-cream border border-beige-border rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span id="livePnTitle" class="text-[11px] font-extrabold text-charcoal/80"></span>
+                <span id="livePnBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md"></span>
+              </div>
+              <p id="livePnText" class="text-[11px] text-charcoal/85 leading-snug"></p>
+            </div>
+          </div>
+
+          <div class="bg-cream border border-dashed border-sage rounded-xl px-3 py-2 text-xs">
+            <strong id="liveModLabel" class="text-sage-deep font-extrabold"></strong>
+            <span id="liveModText" class="text-charcoal font-semibold"></span>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="cancelAddDishBtn"
+            class="bg-beige-soft hover:bg-beige-warm text-charcoal font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer"
+          ></button>
+          <button
+            type="submit"
+            id="submitAddDishBtn"
+            class="bg-sage hover:bg-sage-deep text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs cursor-pointer"
+          ></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. رسومات SVG مخصصة للأطباق المحلية والوجبات المضافة
+    // =========================================================================
+    function getDishSvgIllustration(svgKey) {
+      const svgs = {
+        kabsa: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <ellipse cx="32" cy="44" rx="22" ry="8" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2.2"/>
+          <path d="M15 41C17 29 47 29 49 41" fill="#F2D7A4" stroke="#C87D4B" stroke-width="2"/>
+          <path d="M23 33C26 26 38 26 41 33" fill="#C87D4B"/>
+          <circle cx="26" cy="36" r="1.8" fill="#6B8E78"/>
+          <circle cx="36" cy="36" r="1.8" fill="#B85450"/>
+        </svg>`,
+        fish: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <ellipse cx="32" cy="46" rx="22" ry="6" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2"/>
+          <path d="M14 31C22 21 38 21 46 31C38 41 22 41 14 31Z" fill="#DCE8DF" stroke="#4A6B57" stroke-width="2.2"/>
+          <path d="M46 31L54 24V38L46 31Z" fill="#84A588" stroke="#4A6B57" stroke-width="2"/>
+          <circle cx="21" cy="30" r="1.8" fill="#2C3530"/>
+          <path d="M28 27L30 35M33 27L35 35" stroke="#6B8E78" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+        maqluba: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <ellipse cx="32" cy="46" rx="22" ry="7" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2"/>
+          <path d="M18 43L21 24H43L46 43H18Z" fill="#E6C38E" stroke="#C87D4B" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M20 31H44" stroke="#6E5278" stroke-width="3"/>
+          <circle cx="26" cy="21" r="3" fill="#B85450"/>
+          <circle cx="38" cy="21" r="3" fill="#6B8E78"/>
+        </svg>`,
+        soup: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M14 31H50C50 42 42 49 32 49C22 49 14 42 14 31Z" fill="#DCE8DF" stroke="#4A6B57" stroke-width="2.2"/>
+          <ellipse cx="32" cy="31" rx="18" ry="4.5" fill="#F2D7A4" stroke="#C87D4B" stroke-width="1.8"/>
+          <path d="M25 21C25 18 27 17 27 14M32 20C32 17 34 16 34 13M39 21C39 18 41 17 41 14" stroke="#6B8E78" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        pastry: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M32 14L50 44H14L32 14Z" fill="#F3D9A6" stroke="#C87D4B" stroke-width="2.3" stroke-linejoin="round"/>
+          <circle cx="32" cy="33" r="6" fill="#6B8E78"/>
+          <circle cx="26" cy="40" r="1.5" fill="#4A6B57"/>
+          <circle cx="38" cy="40" r="1.5" fill="#4A6B57"/>
+        </svg>`,
+        salad: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M14 33H50C49 43 41 49 32 49C23 49 15 43 14 33Z" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2.2"/>
+          <circle cx="24" cy="29" r="6" fill="#84A588"/>
+          <circle cx="39" cy="29" r="6" fill="#6B8E78"/>
+          <circle cx="32" cy="26" r="5" fill="#B85450"/>
+          <rect x="27" y="30" width="7" height="4" rx="1" fill="#E6C38E"/>
+        </svg>`,
+        qursan: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <ellipse cx="32" cy="45" rx="22" ry="7" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2"/>
+          <path d="M17 39C22 35 42 35 47 39" stroke="#C87D4B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M19 34C24 30 40 30 45 34" stroke="#E0B689" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28" cy="27" r="3" fill="#6B8E78"/>
+          <circle cx="36" cy="27" r="3" fill="#C87D4B"/>
+        </svg>`,
+        yogurt: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M20 26H44L41 48H23L20 26Z" fill="#FFFDF9" stroke="#6B8E78" stroke-width="2.2" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="26" rx="12" ry="3.5" fill="#DCE8DF" stroke="#6B8E78" stroke-width="2"/>
+          <circle cx="30" cy="25.5" r="1.5" fill="#C87D4B"/>
+          <circle cx="35" cy="26" r="1.5" fill="#4A6B57"/>
+          <path d="M38 24L45 14" stroke="#C87D4B" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`,
+        sandwich: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M16 29C16 21 48 21 48 29H16Z" fill="#D4A36A" stroke="#8C5E32" stroke-width="2"/>
+          <path d="M15 33H49" stroke="#6B8E78" stroke-width="3" stroke-linecap="round"/>
+          <path d="M17 37H47" stroke="#E8DFC8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="16" y="40" width="32" height="5" rx="2.5" fill="#D4A36A" stroke="#8C5E32" stroke-width="2"/>
+        </svg>`,
+        fruit: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <path d="M27 24C21 24 17 30 18 38C19 45 24 49 28 49C30 49 31 48 32 48C33 48 34 49 36 49C40 49 45 45 46 38C47 30 43 24 37 24C34 24 33 25 32 25C31 25 30 24 27 24Z" fill="#E8846B" stroke="#B85450" stroke-width="2.2"/>
+          <path d="M32 24C32 19 35 16 39 16" stroke="#4A6B57" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="37" cy="19" rx="4" ry="2" fill="#6B8E78"/>
+        </svg>`,
+        custom: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+          <circle cx="32" cy="34" r="18" fill="#F2ECE1" stroke="#6B8E78" stroke-width="2.2"/>
+          <circle cx="32" cy="34" r="12" fill="#FFFDF9" stroke="#DDE7E0" stroke-width="1.8"/>
+          <path d="M32 28V40M26 34H38" stroke="#6B8E78" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="48" cy="18" r="5" fill="#C87D4B"/>
+        </svg>`
+      };
+      return svgs[svgKey] || svgs.custom;
+    }
+
+    // =========================================================================
+    // 2. قاموس النصوص ثنائي اللغة (العربية & English)
+    // =========================================================================
+    const I18N = {
+      ar: {
+        langBtn: "English",
+        headerBadge: "دليل بصري سريع • التثقيف التغذوي العلاجي",
+        mainTitle: "دليل الجيب السريع: بوابات العبور الثلاث للأطباق المحلية",
+        subtitle: "مصفاة بصرية لما بعد <strong class='text-sage-deep'>استئصال جزء من البنكرياس، المرارة، والطحال</strong>.",
+        headerAddBtn: "+ إضافة وجبة",
+        printBtn: "طباعة / PDF",
+        flow: {
+          g1Title: "1. بوابة الطحال",
+          g1Sub: "درع الأمان الميكروبي",
+          g2Title: "2. بوابة المرارة",
+          g2Sub: "انسيابية الدهون والعصارة",
+          g3Title: "3. بوابة البنكرياس",
+          g3Sub: "النشويات والسكر والإنزيمات"
+        },
+        tabs: {
+          overview: "نظرة شاملة والأطباق",
+          spleen: "بوابة الطحال",
+          gallbladder: "بوابة المرارة",
+          pancreas: "بوابة البنكرياس",
+          family: "دليل الأسرة والطباعة"
+        },
+        ovFilters: {
+          statusLabel: "الحالة:",
+          all: "الكل",
+          safe: "آمن",
+          modify: "يحتاج تعديل",
+          myMeals: "وجباتي",
+          searchPlaceholder: "ابحث عن طبق...",
+          addDishBtn: "+ إضافة وجبة",
+          mealLabel: "التصنيف:",
+          mealAll: "الكل",
+          mealMain: "رئيسي",
+          mealSnack: "سناك / جانبي",
+          reset: "إعادة ضبط",
+          count: (shown, total) => `${shown} من ${total} أطباق`,
+          emptyTitle: "لا توجد أطباق مطابقة",
+          emptyDesc: "جرّب تغيير الفلتر أو إضافة وجبتك الخاصة.",
+          emptyResetBtn: "عرض الكل"
+        },
+        cardLabels: {
+          spleenShort: "الطحال",
+          gallShort: "المرارة",
+          pancShort: "البنكرياس",
+          spleenFull: "1. الطحال (الأمان الميكروبي)",
+          gallFull: "2. المرارة (انسيابية الدهون)",
+          pancFull: "3. البنكرياس (السكر والإنزيمات)",
+          modTitle: "التعديل الذكي:",
+          detailsLink: "التفاصيل",
+          deleteBtn: "حذف",
+          customTag: "وجبتي",
+          modalEsc: "اضغط Esc للإغلاق",
+          modalClose: "إغلاق"
+        },
+        addModal: {
+          heading: "إضافة وجبة من عندك",
+          sub: "أدخل اسم الطبق ومكوناته وسيتولى المحرك تحليل كل مكون وتقييم البوابات الثلاث بدقة",
+          nameAr: "اسم الوجبة (بالعربية) *",
+          nameArPh: "مثال: لبنة وخبز لبناني أو كلوب ساندوتش",
+          nameEn: "اسم الوجبة (بالإنجليزية - اختياري)",
+          nameEnPh: "e.g., Labneh & Lebanese Bread",
+          mealType: "تصنيف الوجبة",
+          optMain: "رئيسي",
+          optSnack: "سناك / جانبي",
+          ingLabel: "المكونات وطريقة التحضير *",
+          ingPh: "اكتب المكونات بدقة (مثال: لبنة، خبز أبيض، دجاج مشوي، جبن، مقلي، سلطة...)",
+          clearIng: "مسح المكونات",
+          quickChipsLabel: "اختر مكونات سريعة للإضافة:",
+          autoEvalTitle: "التقييم المخصص للبوابات حسب المكونات:",
+          cancelBtn: "إلغاء",
+          submitBtn: "حفظ الوجبة في الدليل"
+        },
+        spleenPage: {
+          badge: "البوابة 1 • الوقاية من العدوى",
+          heading: "قاعدة الطحال: «مطهو بالكامل، مبستر، ومحفوظ بأمان»",
+          rule1: "طهو كامل وساخن",
+          rule2: "ألبان مبسترة فقط",
+          rule3: "لا نيء ولا مكشوف",
+          checklistTitle: "قائمة التحقق السريعة لسلامة المطبخ",
+          progress: (done, total) => `${done} / ${total}`,
+          resetChecklist: "تصفير",
+          filterLabel: "تصفية:",
+          fAll: "الكل",
+          fSafe: "آمن تماماً",
+          fCond: "بشرط الطهو/الحفظ",
+          fCaution: "حذر عالٍ",
+          count: (shown, total) => `${shown} من ${total}`
+        },
+        gallPage: {
+          badge: "البوابة 2 • غياب مخزن العصارة الصفراوية",
+          heading: "مبدأ «التنقيط الصفراوي المستمر»: وزّع الدهون على وجبات صغيرة",
+          desc: "العصارة الصفراوية تتدفق ببطء واستمرار؛ الوجبات الدسمة دفعة واحدة تسبب مغصاً أو إسهالاً دهنياً.",
+          simTitle: "مقياس العبء الدهني التفاعلي (اسحب المؤشر):",
+          tick1: "1. دهون خفيفة (مثالي)",
+          tick2: "2. دهون معتدلة (حصة صغيرة)",
+          tick3: "3. دهون مرتفعة / مقلي (تجنب)",
+          filterLabel: "تصفية:",
+          fAll: "الكل",
+          fLight: "خفيف",
+          fMod: "معتدل",
+          fHigh: "مرتفع الدهون",
+          count: (shown, total) => `${shown} من ${total}`
+        },
+        pancPage: {
+          badge: "البوابة 3 • استقرار السكر والإنزيمات",
+          heading: "حصة نشويات صغيرة + بروتين لطيف + إنزيمات مع أول لقمة",
+          desc: "تقسيم الوجبات وتناول كبسولات الإنزيمات (PERT) مع أول لقمة يحمي من تقلبات السكر وسوء الامتصاص.",
+          simTitle: "محاكي الطبق الصغير وتوقيت الإنزيمات:",
+          simHint: "اضبط مكونات طبقك للمعاينة",
+          carbsLabel: "1. النشويات:",
+          carbsSmall: "صغيرة (4–6 ملاعق)",
+          carbsMed: "متوسطة (كوب)",
+          carbsLarge: "كبيرة (طبق ممتلئ)",
+          protLabel: "2. البروتين:",
+          protPresent: "موجود ومطهو",
+          protLow: "قليل / غائب",
+          vegLabel: "3. الخضروات:",
+          vegCooked: "مطهوة جيداً",
+          vegRaw: "نيئة أو مقلية",
+          enzLabel: "4. الإنزيمات (PERT):",
+          enzFirst: "مع أول لقمة",
+          enzForgot: "منسية / متأخرة",
+          filterLabel: "تصفية:",
+          fAll: "الكل",
+          fStable: "مستقر",
+          fPortion: "ضبط الحصة",
+          fEnz: "إنزيمات ومراقبة",
+          count: (shown, total) => `${shown} من ${total}`
+        },
+        familyPage: {
+          title: "دليل الأسرة والمرافقين",
+          intro: "5–6 وجبات صغيرة يومياً • طهو صحي (شوي/سلق/بخار) • تبريد سريع خلال ساعتين.",
+          step1Title: "1. أطباق صغيرة",
+          step1Desc: "تقليل حجم الحصة الواحدة لمنع الإجهاد الهضمي.",
+          step2Title: "2. تذكير الإنزيمات",
+          step2Desc: "كبسولات الإنزيمات مع أول لقمة حسب الوصفة.",
+          step3Title: "3. تبريد وتسخين آمن",
+          step3Desc: "عدم ترك الطعام خارج الثلاجة أكثر من ساعتين.",
+          redFlagTitle: "علامات إنذار تستدعي مراجعة الطبيب فوراً",
+          redFlagBadge: "تنبيه طبي عاجل",
+          rf1Title: "حرارة أو قشعريرة",
+          rf1Desc: "تقييم طبي فوري نظراً لاستئصال الطحال.",
+          rf2Title: "براز زيتي أو إسهال مستمر",
+          rf2Desc: "مراجعة كمية الدهون وجرعة الإنزيمات.",
+          rf3Title: "هبوط أو ارتفاع حاد بالسكر",
+          rf3Desc: "مراجعة خطة البنكرياس والتغذية.",
+          rf4Title: "ألم بطني حاد أو قيء",
+          rf4Desc: "استشارة الفريق الطبي دون تأخير.",
+          summaryTitle: "ملخص الجيب القابل للطباعة (يشمل وجباتك المضافة)",
+          summarySub: "جدول مرجعي سريع للمطبخ والعيادة.",
+          printBtn: "طباعة الملخص",
+          thDish: "الطبق",
+          thSpleen: "الطحال",
+          thGall: "المرارة",
+          thPanc: "البنكرياس",
+          thMod: "التعديل الذكي",
+          qrBadge: "مشاركة سريعة • QR Code",
+          qrTitle: "رمز QR لفتح البوابة على الجوال أو في العرض",
+          qrDesc: "يتحدث الرمز تلقائياً لرابط الصفحة الحالي مع إمكانية تحميله كصورة PNG.",
+          qrInputLabel: "رابط البوابة:",
+          qrResetBtn: "رابط الصفحة الحالي",
+          qrLocalHint: "تفتح الملف محلياً الآن؛ الصق رابط الاستضافة هنا لتحديث رمز QR فوراً.",
+          qrDownloadBtn: "تحميل QR (PNG)",
+          qrCopyBtn: "نسخ الرابط",
+          qrCopiedMsg: "تم النسخ!",
+          qrDownloadedMsg: "تم التحميل!",
+          qrScanCaption: "امسح لفتح الدليل"
+        },
+        disclaimer: "ملاحظة تثقيفية: التعديلات الغذائية وجرعات الإنزيمات البنكرياسية (PERT) تُضبط دائماً وفق خطة الطبيب وأخصائي التغذية العلاجية."
+      },
+      en: {
+        langBtn: "العربية",
+        headerBadge: "Visual Quick Guide • Clinical Nutrition Education",
+        mainTitle: "The 3-Gate Plate Filter for Local Dishes",
+        subtitle: "Visual meal screener after <strong class='text-sage-deep'>partial pancreatectomy, cholecystectomy & splenectomy</strong>.",
+        headerAddBtn: "+ Add Custom Meal",
+        printBtn: "Print / PDF",
+        flow: {
+          g1Title: "1. Spleen Gate",
+          g1Sub: "Microbial Safety Shield",
+          g2Title: "2. Gallbladder Gate",
+          g2Sub: "Continuous Bile & Fat Flow",
+          g3Title: "3. Pancreas Gate",
+          g3Sub: "Carbs, Glucose & PERT Enzymes"
+        },
+        tabs: {
+          overview: "Overview & Dishes",
+          spleen: "Spleen Gate",
+          gallbladder: "Gallbladder Gate",
+          pancreas: "Pancreas Gate",
+          family: "Family & Print"
+        },
+        ovFilters: {
+          statusLabel: "Status:",
+          all: "All",
+          safe: "Safe",
+          modify: "Needs Modification",
+          myMeals: "My Meals",
+          searchPlaceholder: "Search dish...",
+          addDishBtn: "+ Add Custom Meal",
+          mealLabel: "Category:",
+          mealAll: "All",
+          mealMain: "Main",
+          mealSnack: "Snack / Side",
+          reset: "Reset",
+          count: (shown, total) => `${shown} of ${total} dishes`,
+          emptyTitle: "No matching dishes",
+          emptyDesc: "Try resetting filters or add your own custom meal.",
+          emptyResetBtn: "Show All"
+        },
+        cardLabels: {
+          spleenShort: "Spleen",
+          gallShort: "Gallbladder",
+          pancShort: "Pancreas",
+          spleenFull: "1. Spleen (Microbial Safety)",
+          gallFull: "2. Gallbladder (Bile & Fats)",
+          pancFull: "3. Pancreas (Glucose & Enzymes)",
+          modTitle: "Smart Swap:",
+          detailsLink: "Details",
+          deleteBtn: "Delete",
+          customTag: "My Meal",
+          modalEsc: "Press Esc to close",
+          modalClose: "Close"
+        },
+        addModal: {
+          heading: "Add Custom Meal",
+          sub: "Enter dish name & ingredients; the engine independently analyzes each ingredient across all 3 gates",
+          nameAr: "Dish Name (Arabic) *",
+          nameArPh: "e.g., لبنة وخبز لبناني",
+          nameEn: "Dish Name (English - Optional)",
+          nameEnPh: "e.g., Club Sandwich",
+          mealType: "Category",
+          optMain: "Main",
+          optSnack: "Snack / Side",
+          ingLabel: "Ingredients & Preparation *",
+          ingPh: "Type exact ingredients (e.g., labneh, white bread, grilled chicken, cheese, fried, salad...)",
+          clearIng: "Clear",
+          quickChipsLabel: "Tap quick ingredients to insert:",
+          autoEvalTitle: "Ingredient-Specific Gate Evaluation:",
+          cancelBtn: "Cancel",
+          submitBtn: "Save Meal to Guide"
+        },
+        spleenPage: {
+          badge: "Gate 1 • Infection Prevention",
+          heading: "Spleen Rule: “Fully Cooked, Pasteurized & Safely Chilled”",
+          rule1: "Thoroughly Cooked & Hot",
+          rule2: "Pasteurized Dairy Only",
+          rule3: "No Raw or Buffet Foods",
+          checklistTitle: "Quick Kitchen Food-Safety Checklist",
+          progress: (done, total) => `${done} / ${total}`,
+          resetChecklist: "Reset",
+          filterLabel: "Filter:",
+          fAll: "All",
+          fSafe: "Safe",
+          fCond: "Cooking/Storage Care",
+          fCaution: "High Caution",
+          count: (shown, total) => `${shown} of ${total}`
+        },
+        gallPage: {
+          badge: "Gate 2 • No Gallbladder Reservoir",
+          heading: "“Continuous Bile Drip”: Spread Light Fats Across Mini-Meals",
+          desc: "Bile drips continuously in small amounts; heavy fatty meals trigger cramps or oily stools.",
+          simTitle: "Interactive Fat-Load Meter (Slide to Test):",
+          tick1: "1. Low Fat (Ideal)",
+          tick2: "2. Moderate Fat (Small Portion)",
+          tick3: "3. High Fat / Fried (Avoid)",
+          filterLabel: "Filter:",
+          fAll: "All",
+          fLight: "Light Fat",
+          fMod: "Moderate Fat",
+          fHigh: "High Fat",
+          count: (shown, total) => `${shown} of ${total}`
+        },
+        pancPage: {
+          badge: "Gate 3 • Glucose & Enzyme Balance",
+          heading: "Small Carb Portion + Lean Protein + First-Bite Enzymes",
+          desc: "Frequent mini-meals and taking PERT capsules with the first bite stabilize glucose and digestion.",
+          simTitle: "Mini-Plate & Enzyme Simulator:",
+          simHint: "Adjust plate items to preview",
+          carbsLabel: "1. Carbs:",
+          carbsSmall: "Small (4–6 tbsp)",
+          carbsMed: "Moderate (1 cup)",
+          carbsLarge: "Large (Full plate)",
+          protLabel: "2. Protein:",
+          protPresent: "Included & Cooked",
+          protLow: "Minimal / Absent",
+          vegLabel: "3. Veggies:",
+          vegCooked: "Well-Cooked",
+          vegRaw: "Raw or Fried",
+          enzLabel: "4. PERT Enzymes:",
+          enzFirst: "With First Bite",
+          enzForgot: "Skipped / Delayed",
+          filterLabel: "Filter:",
+          fAll: "All",
+          fStable: "Balanced",
+          fPortion: "Portion Control",
+          fEnz: "Enzymes & Monitoring",
+          count: (shown, total) => `${shown} of ${total}`
+        },
+        familyPage: {
+          title: "Caregiver & Family Guide",
+          intro: "5–6 mini-meals daily • Healthy cooking (bake/boil/steam) • Refrigerate within 2 hours.",
+          step1Title: "1. Smaller Plates",
+          step1Desc: "Keep single portions modest to prevent gut overload.",
+          step2Title: "2. Enzyme Cue",
+          step2Desc: "Take PERT capsules with the first bite as prescribed.",
+          step3Title: "3. Safe Cooling",
+          step3Desc: "Never leave cooked food at room temp >2 hours.",
+          redFlagTitle: "Red-Flag Symptoms Requiring Prompt Medical Care",
+          redFlagBadge: "Urgent Medical Alert",
+          rf1Title: "Fever or Chills",
+          rf1Desc: "Immediate evaluation required post-splenectomy.",
+          rf2Title: "Oily Stools / Diarrhea",
+          rf2Desc: "Review fat load and PERT enzyme dose.",
+          rf3Title: "Severe Glucose Swings",
+          rf3Desc: "Review pancreas & glycemic plan.",
+          rf4Title: "Severe Pain or Vomiting",
+          rf4Desc: "Contact clinical team promptly.",
+          summaryTitle: "Printable Pocket Summary (Includes Custom Meals)",
+          summarySub: "Quick reference table for kitchen and clinic.",
+          printBtn: "Print Summary",
+          thDish: "Dish",
+          thSpleen: "Spleen",
+          thGall: "Gallbladder",
+          thPanc: "Pancreas",
+          thMod: "Smart Swap",
+          qrBadge: "Quick Share • QR Code",
+          qrTitle: "Portal QR Code for Mobile or Presentation Slides",
+          qrDesc: "Updates automatically for the current URL with one-click PNG download.",
+          qrInputLabel: "Portal URL:",
+          qrResetBtn: "Use Current URL",
+          qrLocalHint: "Viewing locally; paste your hosted URL here to update the QR code instantly.",
+          qrDownloadBtn: "Download QR (PNG)",
+          qrCopyBtn: "Copy Link",
+          qrCopiedMsg: "Copied!",
+          qrDownloadedMsg: "Downloaded!",
+          qrScanCaption: "Scan to open guide"
+        },
+        disclaimer: "Educational note: Dietary adjustments and pancreatic enzyme (PERT) dosing should always follow your physician and clinical dietitian."
+      }
+    };
+
+    // =========================================================================
+    // 3. الأطباق المحلية العشرة المدمجة
+    // =========================================================================
+    const BUILTIN_DISHES = [
+      {
+        id: 1,
+        number: "01",
+        svgKey: "kabsa",
+        mealType: "main",
+        overallSafety: "modify",
+        isCustom: false,
+        ar: {
+          title: "كبسة دجاج بالجلد والسمن",
+          mealLabel: "رئيسي",
+          overallLabel: "يحتاج تعديل",
+          spleen: { category: "conditional", badge: "مطهو وساخن", text: "آمنة إذا قُدمت ساخنة فور الطهو." },
+          gallbladder: { category: "high", badge: "دهون عالية", text: "الجلد والسمن يثقلان التدفق الصفراوي." },
+          pancreas: { category: "enzymes", badge: "نشويات + إنزيمات", text: "الأرز الكثير يرفع السكر ويحتاج إنزيمات." },
+          modification: "انزع الجلد، قلل الدهن، اكتفِ بـ 4–6 ملاعق أرز + خضار مطهوة."
+        },
+        en: {
+          title: "Chicken Kabsa with Skin & Ghee",
+          mealLabel: "Main",
+          overallLabel: "Needs Modification",
+          spleen: { category: "conditional", badge: "Cooked & Hot", text: "Safe when served piping hot right after cooking." },
+          gallbladder: { category: "high", badge: "High Fat", text: "Skin and ghee overload continuous bile flow." },
+          pancreas: { category: "enzymes", badge: "Carbs + Enzymes", text: "Large rice portion spikes glucose; needs PERT." },
+          modification: "Remove skin, cut added fat, limit rice to 4–6 tbsp + cooked veggies."
+        }
+      },
+      {
+        id: 2,
+        number: "02",
+        svgKey: "fish",
+        mealType: "main",
+        overallSafety: "safe",
+        isCustom: false,
+        ar: {
+          title: "سمك مشوي بالفرن + أرز + خضار",
+          mealLabel: "رئيسي",
+          overallLabel: "آمن",
+          spleen: { category: "safe", badge: "آمن جداً", text: "آمن تماماً عند نضج السمك بالكامل." },
+          gallbladder: { category: "light", badge: "دهون خفيفة", text: "بروتين لطيف قليل الدهن ومناسب." },
+          pancreas: { category: "portion", badge: "ضبط الأرز", text: "البروتين يهدئ السكر مع ضبط حصة الأرز." },
+          modification: "رشة خفيفة جداً زيت زيتون بعد الشوي وحصة أرز معتدلة."
+        },
+        en: {
+          title: "Oven-Baked Fish + Rice + Veggies",
+          mealLabel: "Main",
+          overallLabel: "Safe",
+          spleen: { category: "safe", badge: "Very Safe", text: "Completely safe when fish is fully cooked through." },
+          gallbladder: { category: "light", badge: "Light Fat", text: "Gentle lean protein, well-tolerated." },
+          pancreas: { category: "portion", badge: "Pace Rice", text: "Protein blunts glucose spikes; control rice portion." },
+          modification: "Add just a light drizzle of olive oil after baking + modest rice."
+        }
+      },
+      {
+        id: 3,
+        number: "03",
+        svgKey: "maqluba",
+        mealType: "main",
+        overallSafety: "modify",
+        isCustom: false,
+        ar: {
+          title: "مقلوبة باذنجان وبطاطس باللحم",
+          mealLabel: "رئيسي",
+          overallLabel: "يحتاج تعديل",
+          spleen: { category: "conditional", badge: "نضج وتبريد", text: "آمنة عند نضج اللحم وتبريد الفائض سريعاً." },
+          gallbladder: { category: "high", badge: "زيت قلي مرتفع", text: "الباذنجان والبطاطس المقليان يتشبعان بالزيت." },
+          pancreas: { category: "enzymes", badge: "نشويات مزدوجة", text: "البطاطس والأرز معاً يرفعان السكر." },
+          modification: "اشوِ الباذنجان والبطاطس أو استخدم القلاية الهوائية وصغّر الحصة."
+        },
+        en: {
+          title: "Eggplant & Potato Maqluba",
+          mealLabel: "Main",
+          overallLabel: "Needs Modification",
+          spleen: { category: "conditional", badge: "Cook & Chill", text: "Safe when meat is well-cooked and chilled promptly." },
+          gallbladder: { category: "high", badge: "High Fried Oil", text: "Fried eggplant and potatoes absorb heavy oil." },
+          pancreas: { category: "enzymes", badge: "Double Starch", text: "Combining potato and rice raises blood glucose." },
+          modification: "Roast or air-fry veggies with minimal oil and serve a small portion."
+        }
+      },
+      {
+        id: 4,
+        number: "04",
+        svgKey: "soup",
+        mealType: "snack",
+        overallSafety: "safe",
+        isCustom: false,
+        ar: {
+          title: "شوربة شوفان بالدجاج والخضار",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "آمن",
+          spleen: { category: "conditional", badge: "ساخنة ومبردة", text: "آمنة ساخنة؛ لا تتركها خارج الثلاجة طويلاً." },
+          gallbladder: { category: "light", badge: "لطيفة بلا دسم", text: "خفيفة وسهلة الهضم بدون كريمة أو دهن." },
+          pancreas: { category: "portion", badge: "ألياف + كمية", text: "ألياف الشوفان مفيدة عند ضبط حجم الطبق." },
+          modification: "مرق منزوع الدهن مع قطع دجاج صغيرة وخضار مسلوقة."
+        },
+        en: {
+          title: "Chicken & Veggie Oats Soup",
+          mealLabel: "Snack / Side",
+          overallLabel: "Safe",
+          spleen: { category: "conditional", badge: "Hot & Chilled", text: "Safe served hot; refrigerate leftovers promptly." },
+          gallbladder: { category: "light", badge: "Gentle & Light", text: "Easy to digest without heavy cream or grease." },
+          pancreas: { category: "portion", badge: "Fiber + Portion", text: "Soluble oat fiber supports glucose in modest bowls." },
+          modification: "Use defatted broth with lean chicken bits and boiled veggies."
+        }
+      },
+      {
+        id: 5,
+        number: "05",
+        svgKey: "pastry",
+        mealType: "snack",
+        overallSafety: "modify",
+        isCustom: false,
+        ar: {
+          title: "فطيرة / معجنات جبن أو زعتر",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "يحتاج تعديل",
+          spleen: { category: "conditional", badge: "طازجة ومبسترة", text: "اختر أجباناً مبسترة ومخبوزات طازجة." },
+          gallbladder: { category: "high", badge: "دهون وعجين", text: "اجتماع الجبن والزيت والعجين يثقل الهضم." },
+          pancreas: { category: "portion", badge: "دقيق أبيض", text: "يرفع السكر بسرعة إذا أُكل بكمية كبيرة." },
+          modification: "اكتفِ بقطعة صغيرة جداً ببطء مع مراقبة السكر والهضم."
+        },
+        en: {
+          title: "Cheese or Za'atar Pastry",
+          mealLabel: "Snack / Side",
+          overallLabel: "Needs Modification",
+          spleen: { category: "conditional", badge: "Fresh & Pasteurized", text: "Choose freshly baked goods with pasteurized cheese." },
+          gallbladder: { category: "high", badge: "Dense Fat/Dough", text: "Cheese, oil, and pastry create a heavy fat load." },
+          pancreas: { category: "portion", badge: "White Flour", text: "Refined flour raises blood glucose rapidly." },
+          modification: "Limit to one very small piece eaten slowly; monitor glucose."
+        }
+      },
+      {
+        id: 6,
+        number: "06",
+        svgKey: "salad",
+        mealType: "snack",
+        overallSafety: "modify",
+        isCustom: false,
+        ar: {
+          title: "سلطة فتوش / خضراء من مطعم",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "يحتاج تعديل",
+          spleen: { category: "high-caution", badge: "حذر عالٍ (نيئة)", text: "الخضار النيئة خارج المنزل عالية الخطورة للطحال." },
+          gallbladder: { category: "high", badge: "خبز مقلي وصلصة", text: "الخبز المقلي والصلصات الزيتية تسبب مغصاً." },
+          pancreas: { category: "enzymes", badge: "ألياف نيئة", text: "الألياف النيئة الكثيرة قد تسبب غازات وانتفاخاً." },
+          modification: "استبدلها بخضروات مطهوة جيداً في المنزل وتجنب الخبز المقلي."
+        },
+        en: {
+          title: "Restaurant Fattoush / Green Salad",
+          mealLabel: "Snack / Side",
+          overallLabel: "Needs Modification",
+          spleen: { category: "high-caution", badge: "High Caution (Raw)", text: "Outside raw veggies carry high infection risk." },
+          gallbladder: { category: "high", badge: "Fried Pita & Oil", text: "Fried bread and oily dressings trigger cramping." },
+          pancreas: { category: "enzymes", badge: "Raw Fiber Gas", text: "Heavy raw fiber can cause bloating and discomfort." },
+          modification: "Swap for thoroughly cooked home veggies and skip fried bread."
+        }
+      },
+      {
+        id: 7,
+        number: "07",
+        svgKey: "qursan",
+        mealType: "main",
+        overallSafety: "modify",
+        isCustom: false,
+        ar: {
+          title: "قرصان أو مرقوق بالخضار واللحم",
+          mealLabel: "رئيسي",
+          overallLabel: "يحتاج تعديل",
+          spleen: { category: "conditional", badge: "طهو وتبريد", text: "مناسب عند الطهو التام والتبريد السريع." },
+          gallbladder: { category: "moderate", badge: "حسب السمن", text: "يعتمد على كمية السمن أو الزيت في المرق." },
+          pancreas: { category: "enzymes", badge: "نشويات ومرق", text: "غني بالنشويات؛ يحتاج حصة صغيرة وإنزيمات." },
+          modification: "قلل الدهن في المرق وقدّمه في طبق صغير كوجبة مستقلة."
+        },
+        en: {
+          title: "Qursan or Marqooq Stew",
+          mealLabel: "Main",
+          overallLabel: "Needs Modification",
+          spleen: { category: "conditional", badge: "Cook & Chill", text: "Safe when simmered thoroughly and chilled fast." },
+          gallbladder: { category: "moderate", badge: "Broth Fat Varies", text: "Fat load depends on ghee/oil added to broth." },
+          pancreas: { category: "enzymes", badge: "Starches + PERT", text: "Carb-dense; needs modest portion and enzymes." },
+          modification: "Skim broth fat and serve a small portion as a standalone meal."
+        }
+      },
+      {
+        id: 8,
+        number: "08",
+        svgKey: "yogurt",
+        mealType: "snack",
+        overallSafety: "safe",
+        isCustom: false,
+        ar: {
+          title: "زبادي قليل الدسم + شوفان",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "آمن",
+          spleen: { category: "conditional", badge: "مبستر ومبرد", text: "يُشترط أن يكون مبستراً ومغلقاً ومبرداً." },
+          gallbladder: { category: "light", badge: "خفيف ولطيف", text: "قليل الدسم ومريح جداً للهضم." },
+          pancreas: { category: "stable", badge: "متوازن", text: "بروتين + نشويات خفيفة تمنع تذبذب السكر." },
+          modification: "زبادي مبستر قليل الدسم + ملعقة صغيرة شوفان."
+        },
+        en: {
+          title: "Low-Fat Yogurt + Oats",
+          mealLabel: "Snack / Side",
+          overallLabel: "Safe",
+          spleen: { category: "conditional", badge: "Pasteurized", text: "Must be commercially pasteurized and chilled." },
+          gallbladder: { category: "light", badge: "Light & Gentle", text: "Low-fat and very easy on bile flow." },
+          pancreas: { category: "stable", badge: "Balanced", text: "Protein + gentle carbs keep blood sugar steady." },
+          modification: "Choose pasteurized low-fat yogurt + 1 tsp oats."
+        }
+      },
+      {
+        id: 9,
+        number: "09",
+        svgKey: "sandwich",
+        mealType: "snack",
+        overallSafety: "safe",
+        isCustom: false,
+        ar: {
+          title: "ساندويش دجاج مشوي بخبز بر",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "آمن",
+          spleen: { category: "safe", badge: "ناضج ومبستر", text: "دجاج مشوي بالكامل مع لبنة مبسترة." },
+          gallbladder: { category: "moderate", badge: "دهون معتدلة", text: "أخف بكثير من الساندويشات المقلية." },
+          pancreas: { category: "stable", badge: "خبز بر + بروتين", text: "خبز البر والبروتين يبطئان ارتفاع السكر." },
+          modification: "نصف ساندويش كوجبة خفيفة متكاملة بين الوجبات."
+        },
+        en: {
+          title: "Grilled Chicken Whole-Wheat Sandwich",
+          mealLabel: "Snack / Side",
+          overallLabel: "Safe",
+          spleen: { category: "safe", badge: "Cooked & Safe", text: "Fully cooked chicken + pasteurized light labneh." },
+          gallbladder: { category: "moderate", badge: "Moderate Fat", text: "Much lighter than fried or mayo-heavy wraps." },
+          pancreas: { category: "stable", badge: "Whole Wheat + Lean", text: "Whole wheat + protein slow glucose absorption." },
+          modification: "Have half a sandwich as a balanced between-meal snack."
+        }
+      },
+      {
+        id: 10,
+        number: "10",
+        svgKey: "fruit",
+        mealType: "snack",
+        overallSafety: "safe",
+        isCustom: false,
+        ar: {
+          title: "فاكهة طازجة (تفاح / موز / بابايا)",
+          mealLabel: "سناك / جانبي",
+          overallLabel: "آمن",
+          spleen: { category: "conditional", badge: "غسل وتقشير", text: "اغسلها وقشّرها؛ تجنب المقطعة خارج المنزل." },
+          gallbladder: { category: "light", badge: "بلا دهون", text: "خالية من الدهون تقريباً ومناسبة باعتدال." },
+          pancreas: { category: "portion", badge: "حصة صغيرة", text: "سكر طبيعي يحتاج الاكتفاء بحبة صغيرة." },
+          modification: "حصة فاكهة صغيرة مقشرة كسناك مستقل."
+        },
+        en: {
+          title: "Fresh Fruit (Apple / Banana / Papaya)",
+          mealLabel: "Snack / Side",
+          overallLabel: "Safe",
+          spleen: { category: "conditional", badge: "Wash & Peel", text: "Wash and peel well; avoid pre-cut buffet fruit." },
+          gallbladder: { category: "light", badge: "Fat-Free", text: "Virtually fat-free and gentle in small servings." },
+          pancreas: { category: "portion", badge: "Small Serving", text: "Natural fruit sugars require modest portion size." },
+          modification: "Eat one small peeled fruit serving as a snack."
+        }
+      }
+    ];
+
+    const SPLEEN_CHECKLIST_ITEMS = [
+      { id: "chk1", ar: "غسل اليدين جيداً قبل الأكل والتحضير", en: "Wash hands before prep & eating" },
+      { id: "chk2", ar: "طهو اللحوم والبيض بالكامل (لا نيء)", en: "Fully cook meat, fish & eggs" },
+      { id: "chk3", ar: "ألبان وأجبان مبسترة ومبردة فقط", en: "Pasteurized & chilled dairy only" },
+      { id: "chk4", ar: "غسل وتقشير الفاكهة وتجنب السلطات الخارجية", en: "Peel fruits; skip outside raw salads" },
+      { id: "chk5", ar: "تبريد البقايا خلال ساعتين وتسخينها جيداً", en: "Chill leftovers <2h & reheat hot" }
+    ];
+
+    const STORAGE_KEY = "three_gate_custom_dishes_v2";
+
+    function loadCustomDishes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomDishes(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    const state = {
+      lang: "ar",
+      activePage: "overview",
+      overviewSafety: "all",
+      overviewMeal: "all",
+      overviewSearch: "",
+      spleenFilter: "all",
+      gallFilter: "all",
+      pancFilter: "all",
+      fatSliderLevel: 1,
+      checkedItems: new Set(),
+      modalDishId: null,
+      customDishes: loadCustomDishes()
+    };
+
+    function getAllDishes() {
+      const combined = [...BUILTIN_DISHES, ...state.customDishes];
+      return combined.map((d, idx) => ({
+        ...d,
+        number: String(idx + 1).padStart(2, "0")
+      }));
+    }
+
+    // =========================================================================
+    // 4. محرك التحليل المخصص والمفصّل للمكونات (Granular Ingredient-Specific Analyzer)
+    // =========================================================================
+    const QUICK_INGREDIENT_CHIPS = [
+      { ar: "لبنة قليلة الدسم", en: "low-fat labneh" },
+      { ar: "خبز لبناني / أبيض", en: "white / Lebanese bread" },
+      { ar: "خبز بر", en: "whole-wheat bread" },
+      { ar: "دجاج مشوي", en: "grilled chicken" },
+      { ar: "جبن شيدر / سائل", en: "processed / cheddar cheese" },
+      { ar: "مايونيز", en: "mayonnaise" },
+      { ar: "خس وطماطم نيئة", en: "raw lettuce & tomato" },
+      { ar: "مقلي / بطاطس مقلية", en: "fried / french fries" },
+      { ar: "سمك مشوي", en: "grilled fish" },
+      { ar: "أرز أبيض", en: "white rice" },
+      { ar: "مكرونة", en: "pasta" },
+      { ar: "زبادي مبستر", en: "pasteurized yogurt" },
+      { ar: "شوفان", en: "oats" },
+      { ar: "سكر / عسل / تمر", en: "sugar / honey / dates" }
+    ];
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/[\u064B-\u065F]/g, "");
+    }
+
+    function hasAny(text, keywords) {
+      return keywords.some((kw) => text.includes(normalizeText(kw)));
+    }
+
+    /**
+     * يحلل اسم الطبق والمكونات بدقة لكل مكون على حدة ويعطي تقييماً مخصصاً لكل بوابة
+     */
+    function analyzeMealAutomatically(nameAr, nameEn, ingredientsRaw, mealType) {
+      const text = normalizeText(`${nameAr} ${nameEn} ${ingredientsRaw}`);
+
+      // اكتشاف المكونات الدقيقة
+      const isClub = hasAny(text, ["كلوب", "club sandwich", "club"]);
+      const hasLabneh = hasAny(text, ["لبنه", "labneh"]);
+      const hasCheese = hasAny(text, ["جبن", "اجبان", "شيدر", "موزاريلا", "cheese", "cheddar", "mozzarella"]);
+      const hasYogurt = hasAny(text, ["زبادي", "لبن", "yogurt"]);
+      const hasUnpasteurized = hasAny(text, ["غير مبستر", "بلدي طازج", "unpasteurized", "raw milk"]);
+
+      const hasWhiteBread = hasAny(text, ["خبز لبناني", "خبز ابيض", "توست ابيض", "صامولي", "lebanese bread", "white bread", "white toast", "pita"]);
+      const hasWholeBread = hasAny(text, ["خبز بر", "توست بر", "حبوب كامله", "اسمر", "whole wheat", "whole-wheat", "brown bread", "oats", "شوفان"]);
+      const hasRicePasta = hasAny(text, ["ارز", "رز", "مكرونه", "معكرونه", "باستا", "كبسه", "برياني", "rice", "pasta", "kabsa", "biryani"]);
+      const hasSweets = hasAny(text, ["سكر", "عسل", "مربى", "تمر", "حلويات", "كيك", "كنافه", "بسبوسه", "sugar", "honey", "jam", "dates", "dessert", "cake"]);
+
+      const hasFried = hasAny(text, ["مقلي", "قلي", "مقرمش", "بروستد", "بطاطس مقليه", "سمبوسه", "fried", "deep fried", "fries", "crispy", "broasted"]);
+      const hasMayoCream = hasAny(text, ["مايونيز", "كريمه", "قشطه", "سمن", "زبده", "mayo", "mayonnaise", "cream", "ghee", "butter"]);
+      const hasSkin = hasAny(text, ["بالجلد", "جلد", "with skin", "skin"]);
+      const hasLowFat = hasAny(text, ["قليل الدسم", "خالي الدسم", "لايت", "بدون زيت", "low-fat", "low fat", "fat-free", "light", "no oil"]);
+      const hasOliveOil = hasAny(text, ["زيت زيتون", "olive oil"]);
+
+      const hasLeanProtein = hasAny(text, ["صدر دجاج", "دجاج مشوي", "سمك", "تونه", "بيض مسلوق", "ديك رومي", "chicken breast", "grilled chicken", "fish", "tuna", "boiled egg", "turkey"]);
+      const hasRedOrProcessedMeat = hasAny(text, ["لحم", "برجر", "مرتديلا", "لانشون", "سجق", "نقانق", "meat", "beef", "burger", "deli", "cold cuts", "sausage"]);
+      const hasRawVeg = hasAny(text, ["سلطه", "خس", "طماطم", "خيار", "نيء", "نيه", "salad", "lettuce", "tomato", "cucumber", "raw"]);
+      const hasCookedVeg = hasAny(text, ["خضار مطهوه", "مسلوق", "مشوي", "بالبخار", "شوربه", "cooked veggies", "steamed", "boiled", "roasted", "grilled", "soup"]);
+
+      // =========================================================
+      // 1. تقييم بوابة الطحال (Spleen Gate - Microbial Safety)
+      // =========================================================
+      let spCat = "conditional";
+      let spBadgeAr = "بشرط الطهو/الحفظ";
+      let spBadgeEn = "Cook & Chill Care";
+      let spTextAr = "يُشترط الطهو الكامل والتبريد السريع خلال ساعتين.";
+      let spTextEn = "Requires thorough cooking and chilling within 2 hours.";
+
+      if (hasUnpasteurized) {
+        spCat = "high-caution";
+        spBadgeAr = "حذر: غير مبستر";
+        spBadgeEn = "Caution: Unpasteurized";
+        spTextAr = "الألبان أو الأجبان غير المبسترة تشكل خطراً ميكروبياً بعد استئصال الطحال.";
+        spTextEn = "Unpasteurized dairy poses high microbial risk post-splenectomy.";
+      } else if (isClub || (hasRawVeg && (hasCheese || hasRedOrProcessedMeat || hasMayoCream))) {
+        spCat = "high-caution";
+        spBadgeAr = "حذر: طبقات نيئة/باردة";
+        spBadgeEn = "Caution: Cold/Raw Layers";
+        spTextAr = "الساندويشات متعددة الطبقات (كالكلوب) بالخضار النيئة والمايونيز أو اللحوم الباردة عالية الخطورة إذا حُضرت خارج المنزل.";
+        spTextEn = "Multi-layer sandwiches (like club) with raw veggies, mayo, or cold cuts carry high contamination risk if prepared outside.";
+      } else if (hasRawVeg && !hasCookedVeg) {
+        spCat = "high-caution";
+        spBadgeAr = "حذر: خضار نيئة";
+        spBadgeEn = "Caution: Raw Veggies";
+        spTextAr = "الخضار الورقية أو النيئة تتطلب غسلاً منزلياً دقيقاً وتجنب سلطات المطاعم.";
+        spTextEn = "Raw leafy veggies require strict home washing; avoid restaurant salads.";
+      } else if (hasLabneh || hasYogurt || hasCheese) {
+        spCat = "conditional";
+        spBadgeAr = "يُشترط مبستر ومبرد";
+        spBadgeEn = "Pasteurized & Chilled";
+        spTextAr = hasLabneh
+          ? "اللبنة آمنة بشرط أن تكون مبسترة ومحفوظة في التبريد (تجنب اللبنة المكشوفة)."
+          : "الأجبان والألبان آمنة بشرط البسترة والتبريد المستمر.";
+        spTextEn = hasLabneh
+          ? "Labneh is safe only when commercially pasteurized and kept refrigerated."
+          : "Dairy/cheese is safe when pasteurized and properly refrigerated.";
+      } else if (hasLeanProtein && hasCookedVeg && !hasRawVeg) {
+        spCat = "safe";
+        spBadgeAr = "آمن (مطهو بالكامل)";
+        spBadgeEn = "Safe (Fully Cooked)";
+        spTextAr = "مكونات مطهوة بالكامل وتُقدم ساخنة، مما يجعلها آمنة لبوابة الطحال.";
+        spTextEn = "Fully cooked ingredients served hot, safe for the Spleen gate.";
+      } else if (hasLeanProtein) {
+        spCat = "safe";
+        spBadgeAr = "ناضج وآمن";
+        spBadgeEn = "Well-Cooked & Safe";
+        spTextAr = "البروتين مطهو جيداً؛ احرص على تقديمه طازجاً أو تبريده سريعاً.";
+        spTextEn = "Protein is well-cooked; serve fresh or refrigerate promptly.";
+      }
+
+      // =========================================================
+      // 2. تقييم بوابة المرارة (Gallbladder Gate - Bile & Fat Flow)
+      // =========================================================
+      let gbCat = "moderate";
+      let gbBadgeAr = "دهون معتدلة";
+      let gbBadgeEn = "Moderate Fat";
+      let gbTextAr = "كمية دهون متوسطة تناسب وجبة صغيرة بدون إضافات دسمة.";
+      let gbTextEn = "Moderate fat load suitable for a small mini-meal without extra oil.";
+
+      if (hasFried || hasSkin || hasMayoCream) {
+        gbCat = "high";
+        gbBadgeAr = hasFried ? "دهون قلي مرتفعة" : "دهون ثقيلة/كريمة";
+        gbBadgeEn = hasFried ? "High Fried Fat" : "Heavy Fat/Mayo";
+        gbTextAr = hasFried
+          ? "المقليات تتجاوز قدرة التنقيط الصفراوي المستمر وتسبب مغصاً أو إسهالاً دهنياً."
+          : "المايونيز أو القشطة أو الجلد يرفع العبء الدهني دفعة واحدة على الهضم.";
+        gbTextEn = hasFried
+          ? "Deep-fried foods overwhelm continuous bile dripping and trigger cramps/oily stools."
+          : "Mayonnaise, cream, or poultry skin creates an acute fat bolus.";
+      } else if (isClub || (hasCheese && hasRedOrProcessedMeat)) {
+        gbCat = "high";
+        gbBadgeAr = "دهون مركّبة مرتفعة";
+        gbBadgeEn = "High Combined Fat";
+        gbTextAr = "اجتماع الجبن واللحوم أو الصلصات في طبق واحد يثقل انسيابية العصارة الصفراوية.";
+        gbTextEn = "Combining cheese, meats, and dressings overloads continuous bile flow.";
+      } else if (hasLabneh && hasLowFat) {
+        gbCat = "light";
+        gbBadgeAr = "دهون خفيفة جداً";
+        gbBadgeEn = "Very Low Fat";
+        gbTextAr = "اللبنة قليلة الدسم لطيفة جداً وسهلة الهضم بدون إجهاد للمرارة.";
+        gbTextEn = "Low-fat labneh is very gentle and easy to digest without gallbladder strain.";
+      } else if (hasLabneh && !hasLowFat) {
+        gbCat = "moderate";
+        gbBadgeAr = "دهون ألبان معتدلة";
+        gbBadgeEn = "Moderate Dairy Fat";
+        gbTextAr = "اللبنة كاملة الدسم مقبولة بكمية صغيرة؛ ويُفضّل استبدالها بقليلة الدسم.";
+        gbTextEn = "Full-fat labneh is acceptable in small amounts; low-fat is gentler.";
+      } else if (hasLeanProtein && !hasCheese && !hasRedOrProcessedMeat) {
+        gbCat = "light";
+        gbBadgeAr = "بروتين قليل الدهن";
+        gbBadgeEn = "Lean Low-Fat";
+        gbTextAr = "بروتين صافي منخفض الدهون يناسب التدفق الصفراوي المستمر.";
+        gbTextEn = "Lean low-fat protein fits continuous bile dripping smoothly.";
+      } else if (hasLowFat || (mealType === "snack" && !hasCheese && !hasOliveOil)) {
+        gbCat = "light";
+        gbBadgeAr = "خفيف ولطيف";
+        gbBadgeEn = "Light & Gentle";
+        gbTextAr = "منخفض الدهون ومريح للجهاز الهضمي.";
+        gbTextEn = "Low-fat and comfortable for post-cholecystectomy digestion.";
+      }
+
+      // =========================================================
+      // 3. تقييم بوابة البنكرياس (Pancreas Gate - Glucose & Enzymes)
+      // =========================================================
+      let pnCat = "portion";
+      let pnBadgeAr = "ضبط الحصة";
+      let pnBadgeEn = "Portion Control";
+      let pnTextAr = "يحتاج الاكتفاء بحصة صغيرة لتجنب تقلبات سكر الدم.";
+      let pnTextEn = "Keep portion modest to prevent blood glucose fluctuations.";
+
+      if (hasSweets || (hasFried && (hasRicePasta || hasWhiteBread))) {
+        pnCat = "enzymes";
+        pnBadgeAr = "إنزيمات + سكر مرتفع";
+        pnBadgeEn = "PERT + Glucose Spike";
+        pnTextAr = "السكريات البسيطة أو النشويات الدسمة ترفع السكر سريعاً وتتطلب تغطية إنزيمية دقيقة.";
+        pnTextEn = "Simple sugars or fatty starches spike glucose rapidly and need strict PERT coverage.";
+      } else if (isClub) {
+        pnCat = "enzymes";
+        pnBadgeAr = "3 شرائح خبز + إنزيمات";
+        pnBadgeEn = "Triple Bread + PERT";
+        pnTextAr = "الكلوب ساندوتش يحتوي عادةً على 3 شرائح توست أبيض مع دهون، مما يستدعي تصغير الحصة وتناول الإنزيمات.";
+        pnTextEn = "Club sandwiches typically stack 3 white toast slices with fats, requiring portion reduction and PERT.";
+      } else if (hasLabneh && hasWhiteBread) {
+        pnCat = "portion";
+        pnBadgeAr = "خبز أبيض (صغّر الحصة)";
+        pnBadgeEn = "White Bread (Small Portion)";
+        pnTextAr = "الخبز اللبناني الأبيض سريع الامتصاص؛ اكتفِ بربع إلى نصف رغيف صغير مع اللبنة.";
+        pnTextEn = "White Lebanese pita absorbs fast; limit to 1/4–1/2 small pita paired with labneh.";
+      } else if ((hasLabneh || hasLeanProtein || hasYogurt) && hasWholeBread) {
+        pnCat = "stable";
+        pnBadgeAr = "متوازن (بر + بروتين)";
+        pnBadgeEn = "Balanced (Whole Grain)";
+        pnTextAr = "دمج البروتين مع خبز البر أو الشوفان يبطئ ارتفاع سكر الدم ويدعم الهضم.";
+        pnTextEn = "Pairing protein with whole wheat or oats slows glucose rise and aids digestion.";
+      } else if (hasRicePasta) {
+        pnCat = "portion";
+        pnBadgeAr = "نشويات (4–6 ملاعق)";
+        pnBadgeEn = "Carbs (4–6 tbsp)";
+        pnTextAr = "حدّد كمية الأرز أو المكرونة بـ 4–6 ملاعق مع بروتين وخضار مطهوة.";
+        pnTextEn = "Cap rice or pasta at 4–6 tbsp paired with lean protein and cooked veggies.";
+      } else if (hasLeanProtein && !hasWhiteBread && !hasRicePasta && !hasSweets) {
+        pnCat = "stable";
+        pnBadgeAr = "مستقر للسكر";
+        pnBadgeEn = "Glucose-Steady";
+        pnTextAr = "غني بالبروتين ومنخفض النشويات البسيطة، مما يحافظ على استقرار السكر.";
+        pnTextEn = "Protein-rich and low in simple carbs, supporting steady blood glucose.";
+      }
+
+      // =========================================================
+      // 4. تحديد الحالة الإجمالية (Safe vs Needs Modification) والتعديل الذكي المخصص
+      // =========================================================
+      let overallSafety = "modify";
+      if (spCat === "safe" && gbCat === "light" && pnCat === "stable") {
+        overallSafety = "safe";
+      } else if (spCat !== "high-caution" && gbCat !== "high" && pnCat === "stable") {
+        overallSafety = "safe";
+      }
+
+      // صياغة تعديل ذكي مخصص لكل وجبة وليس عاماً
+      const modsAr = [];
+      const modsEn = [];
+
+      if (isClub) {
+        modsAr.push("اكتفِ بنصف ساندويش بتوست بر بدل الأبيض، استبدل المايونيز بلبنة لايت، وتأكد من طهو الدجاج في المنزل");
+        modsEn.push("Eat half a sandwich on whole-wheat toast instead of white, swap mayo for light labneh, and use home-cooked chicken");
+      } else if (hasLabneh && hasWhiteBread) {
+        modsAr.push("استبدل الخبز اللبناني الأبيض بنصف رغيف بر، واختر لبنة مبسترة قليلة الدسم");
+        modsEn.push("Swap white Lebanese bread for 1/2 whole-wheat pita, and choose pasteurized low-fat labneh");
+      } else {
+        if (spCat === "high-caution") {
+          modsAr.push("تجنب المكونات النيئة أو غير المبسترة واستبدلها بخيارات مطهوة/مبسترة");
+          modsEn.push("Replace raw or unpasteurized ingredients with thoroughly cooked/pasteurized items");
+        }
+        if (gbCat === "high") {
+          modsAr.push("استبدل القلي والصلصات الدسمة بالشوي أو القلاية الهوائية");
+          modsEn.push("Replace frying and heavy dressings with baking or air-frying");
+        } else if (gbCat === "moderate" && hasLabneh) {
+          modsAr.push("اختر لبنة قليلة الدسم مبسترة");
+          modsEn.push("Choose pasteurized low-fat labneh");
+        }
+        if (hasWhiteBread) {
+          modsAr.push("استبدل الخبز الأبيض بخبز بر بحصة صغيرة");
+          modsEn.push("Swap white bread for a small whole-wheat portion");
+        } else if (pnCat === "enzymes") {
+          modsAr.push("صغّر حصة النشويات/السكريات وتناول كبسولات الإنزيمات مع أول لقمة");
+          modsEn.push("Downsize carbs/sugars and take PERT capsules with the first bite");
+        } else if (pnCat === "portion") {
+          modsAr.push("قدّمه في طبق صغير مع مصدر بروتين لطيف");
+          modsEn.push("Serve in a small mini-plate paired with lean protein");
+        }
+      }
+
+      if (modsAr.length === 0) {
+        modsAr.push("وجبة متوازنة؛ قدّمها بحجم صغير مع الالتزام بتوقيت الإنزيمات المعتاد");
+        modsEn.push("Balanced choice; serve as a mini-meal with routine first-bite enzyme timing");
+      }
+
+      const overallLabels = {
+        safe: { ar: "آمن", en: "Safe" },
+        modify: { ar: "يحتاج تعديل", en: "Needs Modification" }
+      };
+
+      const mealLabels = {
+        main: { ar: "رئيسي", en: "Main" },
+        snack: { ar: "سناك / جانبي", en: "Snack / Side" }
+      };
+
+      // اختيار أيقونة SVG مناسبة للطبق
+      let autoSvgKey = "custom";
+      if (isClub || hasWhiteBread || hasWholeBread) autoSvgKey = "sandwich";
+      else if (hasLabneh || hasYogurt) autoSvgKey = "yogurt";
+      else if (hasAny(text, ["سمك", "fish"])) autoSvgKey = "fish";
+      else if (hasAny(text, ["شوربه", "soup", "شوفان", "oats"])) autoSvgKey = "soup";
+      else if (hasRawVeg && !hasLeanProtein) autoSvgKey = "salad";
+      else if (hasAny(text, ["فاكهه", "تفاح", "موز", "fruit", "apple", "banana"])) autoSvgKey = "fruit";
+      else if (hasAny(text, ["فطيره", "معجنات", "سمبوسه", "pastry"])) autoSvgKey = "pastry";
+      else if (hasRicePasta) autoSvgKey = "kabsa";
+
+      return {
+        svgKey: autoSvgKey,
+        mealType,
+        overallSafety,
+        ingredientsText: ingredientsRaw,
+        ar: {
+          title: nameAr,
+          mealLabel: mealLabels[mealType].ar,
+          overallLabel: overallLabels[overallSafety].ar,
+          spleen: { category: spCat, badge: spBadgeAr, text: spTextAr },
+          gallbladder: { category: gbCat, badge: gbBadgeAr, text: gbTextAr },
+          pancreas: { category: pnCat, badge: pnBadgeAr, text: pnTextAr },
+          modification: modsAr.join("، ") + "."
+        },
+        en: {
+          title: nameEn,
+          mealLabel: mealLabels[mealType].en,
+          overallLabel: overallLabels[overallSafety].en,
+          spleen: { category: spCat, badge: spBadgeEn, text: spTextEn },
+          gallbladder: { category: gbCat, badge: gbBadgeEn, text: gbTextEn },
+          pancreas: { category: pnCat, badge: pnBadgeEn, text: pnTextEn },
+          modification: modsEn.join("; ") + "."
+        }
+      };
+    }
+
+    // =========================================================================
+    // 5. تحديث النصوص الثابتة حسب اللغة النشطة
+    // =========================================================================
+    function applyStaticTranslations() {
+      const t = I18N[state.lang];
+      const isAr = state.lang === "ar";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("langToggleLabel").textContent = t.langBtn;
+      document.getElementById("uiHeaderBadge").textContent = t.headerBadge;
+      document.getElementById("uiMainTitle").textContent = t.mainTitle;
+      document.getElementById("uiSubtitle").innerHTML = t.subtitle;
+      document.getElementById("uiHeaderAddBtnText").textContent = t.headerAddBtn;
+      document.getElementById("uiPrintBtnText").textContent = t.printBtn;
+
+      document.getElementById("flowG1Title").textContent = t.flow.g1Title;
+      document.getElementById("flowG1Sub").textContent = t.flow.g1Sub;
+      document.getElementById("flowG2Title").textContent = t.flow.g2Title;
+      document.getElementById("flowG2Sub").textContent = t.flow.g2Sub;
+      document.getElementById("flowG3Title").textContent = t.flow.g3Title;
+      document.getElementById("flowG3Sub").textContent = t.flow.g3Sub;
+
+      document.getElementById("tab-overview").textContent = t.tabs.overview;
+      document.getElementById("tab-spleen").textContent = t.tabs.spleen;
+      document.getElementById("tab-gallbladder").textContent = t.tabs.gallbladder;
+      document.getElementById("tab-pancreas").textContent = t.tabs.pancreas;
+      document.getElementById("tab-family").textContent = t.tabs.family;
+
+      document.getElementById("ovFilterStatusLabel").textContent = t.ovFilters.statusLabel;
+      document.getElementById("ovSafetyAll").textContent = t.ovFilters.all;
+      document.getElementById("ovSafetySafe").textContent = t.ovFilters.safe;
+      document.getElementById("ovSafetyModify").textContent = t.ovFilters.modify;
+      document.getElementById("ovSafetyMyMeals").textContent = t.ovFilters.myMeals;
+      document.getElementById("overviewSearchInput").placeholder = t.ovFilters.searchPlaceholder;
+      document.getElementById("ovAddDishBtnText").textContent = t.ovFilters.addDishBtn;
+      document.getElementById("ovFilterMealLabel").textContent = t.ovFilters.mealLabel;
+      document.getElementById("ovMealAll").textContent = t.ovFilters.mealAll;
+      document.getElementById("ovMealMain").textContent = t.ovFilters.mealMain;
+      document.getElementById("ovMealSnack").textContent = t.ovFilters.mealSnack;
+      document.getElementById("overviewResetBtn").textContent = t.ovFilters.reset;
+      document.getElementById("ovEmptyTitle").textContent = t.ovFilters.emptyTitle;
+      document.getElementById("ovEmptyDesc").textContent = t.ovFilters.emptyDesc;
+      document.getElementById("overviewEmptyResetBtn").textContent = t.ovFilters.emptyResetBtn;
+
+      document.getElementById("addModalHeading").textContent = t.addModal.heading;
+      document.getElementById("addModalSub").textContent = t.addModal.sub;
+      document.getElementById("lblCustomNameAr").textContent = t.addModal.nameAr;
+      document.getElementById("customNameAr").placeholder = t.addModal.nameArPh;
+      document.getElementById("lblCustomNameEn").textContent = t.addModal.nameEn;
+      document.getElementById("customNameEn").placeholder = t.addModal.nameEnPh;
+      document.getElementById("lblCustomMealType").textContent = t.addModal.mealType;
+      document.getElementById("optCustomMain").textContent = t.addModal.optMain;
+      document.getElementById("optCustomSnack").textContent = t.addModal.optSnack;
+      document.getElementById("lblCustomIngredients").textContent = t.addModal.ingLabel;
+      document.getElementById("customIngredients").placeholder = t.addModal.ingPh;
+      document.getElementById("clearIngredientsBtn").textContent = t.addModal.clearIng;
+      document.getElementById("lblQuickChips").textContent = t.addModal.quickChipsLabel;
+      document.getElementById("lblAutoEvalTitleText").textContent = t.addModal.autoEvalTitle;
+      document.getElementById("liveSpTitle").textContent = t.cardLabels.spleenShort;
+      document.getElementById("liveGbTitle").textContent = t.cardLabels.gallShort;
+      document.getElementById("livePnTitle").textContent = t.cardLabels.pancShort;
+      document.getElementById("liveModLabel").textContent = t.cardLabels.modTitle + " ";
+      document.getElementById("cancelAddDishBtn").textContent = t.addModal.cancelBtn;
+      document.getElementById("submitAddDishBtn").textContent = t.addModal.submitBtn;
+      renderQuickIngredientChips();
+      updateLiveEvaluationPreview();
+
+      document.getElementById("spBadge").textContent = t.spleenPage.badge;
+      document.getElementById("spHeading").textContent = t.spleenPage.heading;
+      document.getElementById("spRule1").textContent = t.spleenPage.rule1;
+      document.getElementById("spRule2").textContent = t.spleenPage.rule2;
+      document.getElementById("spRule3").textContent = t.spleenPage.rule3;
+      document.getElementById("spChecklistTitle").textContent = t.spleenPage.checklistTitle;
+      document.getElementById("resetChecklistBtn").textContent = t.spleenPage.resetChecklist;
+      document.getElementById("spFilterLabel").textContent = t.spleenPage.filterLabel;
+      document.getElementById("spFilterAll").textContent = t.spleenPage.fAll;
+      document.getElementById("spFilterSafe").textContent = t.spleenPage.fSafe;
+      document.getElementById("spFilterCond").textContent = t.spleenPage.fCond;
+      document.getElementById("spFilterCaution").textContent = t.spleenPage.fCaution;
+
+      document.getElementById("gbBadge").textContent = t.gallPage.badge;
+      document.getElementById("gbHeading").textContent = t.gallPage.heading;
+      document.getElementById("gbDesc").textContent = t.gallPage.desc;
+      document.getElementById("gbSimTitle").textContent = t.gallPage.simTitle;
+      document.getElementById("gbSliderTick1").textContent = t.gallPage.tick1;
+      document.getElementById("gbSliderTick2").textContent = t.gallPage.tick2;
+      document.getElementById("gbSliderTick3").textContent = t.gallPage.tick3;
+      document.getElementById("gbFilterLabel").textContent = t.gallPage.filterLabel;
+      document.getElementById("gbFilterAll").textContent = t.gallPage.fAll;
+      document.getElementById("gbFilterLight").textContent = t.gallPage.fLight;
+      document.getElementById("gbFilterMod").textContent = t.gallPage.fMod;
+      document.getElementById("gbFilterHigh").textContent = t.gallPage.fHigh;
+
+      document.getElementById("pnBadge").textContent = t.pancPage.badge;
+      document.getElementById("pnHeading").textContent = t.pancPage.heading;
+      document.getElementById("pnDesc").textContent = t.pancPage.desc;
+      document.getElementById("pnSimTitle").textContent = t.pancPage.simTitle;
+      document.getElementById("pnSimHint").textContent = t.pancPage.simHint;
+      document.getElementById("pnCarbsLabel").textContent = t.pancPage.carbsLabel;
+      document.getElementById("optCarbsSmall").textContent = t.pancPage.carbsSmall;
+      document.getElementById("optCarbsMed").textContent = t.pancPage.carbsMed;
+      document.getElementById("optCarbsLarge").textContent = t.pancPage.carbsLarge;
+      document.getElementById("pnProtLabel").textContent = t.pancPage.protLabel;
+      document.getElementById("optProtPresent").textContent = t.pancPage.protPresent;
+      document.getElementById("optProtLow").textContent = t.pancPage.protLow;
+      document.getElementById("pnVegLabel").textContent = t.pancPage.vegLabel;
+      document.getElementById("optVegCooked").textContent = t.pancPage.vegCooked;
+      document.getElementById("optVegRaw").textContent = t.pancPage.vegRaw;
+      document.getElementById("pnEnzLabel").textContent = t.pancPage.enzLabel;
+      document.getElementById("optEnzFirst").textContent = t.pancPage.enzFirst;
+      document.getElementById("optEnzForgot").textContent = t.pancPage.enzForgot;
+      document.getElementById("pnFilterLabel").textContent = t.pancPage.filterLabel;
+      document.getElementById("pnFilterAll").textContent = t.pancPage.fAll;
+      document.getElementById("pnFilterStable").textContent = t.pancPage.fStable;
+      document.getElementById("pnFilterPortion").textContent = t.pancPage.fPortion;
+      document.getElementById("pnFilterEnz").textContent = t.pancPage.fEnz;
+
+      document.getElementById("famTitle").textContent = t.familyPage.title;
+      document.getElementById("famIntro").textContent = t.familyPage.intro;
+      document.getElementById("famStep1Title").textContent = t.familyPage.step1Title;
+      document.getElementById("famStep1Desc").textContent = t.familyPage.step1Desc;
+      document.getElementById("famStep2Title").textContent = t.familyPage.step2Title;
+      document.getElementById("famStep2Desc").textContent = t.familyPage.step2Desc;
+      document.getElementById("famStep3Title").textContent = t.familyPage.step3Title;
+      document.getElementById("famStep3Desc").textContent = t.familyPage.step3Desc;
+      document.getElementById("redFlagTitle").textContent = t.familyPage.redFlagTitle;
+      document.getElementById("redFlagBadge").textContent = t.familyPage.redFlagBadge;
+      document.getElementById("rf1Title").textContent = t.familyPage.rf1Title;
+      document.getElementById("rf1Desc").textContent = t.familyPage.rf1Desc;
+      document.getElementById("rf2Title").textContent = t.familyPage.rf2Title;
+      document.getElementById("rf2Desc").textContent = t.familyPage.rf2Desc;
+      document.getElementById("rf3Title").textContent = t.familyPage.rf3Title;
+      document.getElementById("rf3Desc").textContent = t.familyPage.rf3Desc;
+      document.getElementById("rf4Title").textContent = t.familyPage.rf4Title;
+      document.getElementById("rf4Desc").textContent = t.familyPage.rf4Desc;
+      document.getElementById("summaryTableTitle").textContent = t.familyPage.summaryTitle;
+      document.getElementById("summaryTableSub").textContent = t.familyPage.summarySub;
+      document.getElementById("familyPrintBtnText").textContent = t.familyPage.printBtn;
+      document.getElementById("thDish").textContent = t.familyPage.thDish;
+      document.getElementById("thSpleen").textContent = t.familyPage.thSpleen;
+      document.getElementById("thGall").textContent = t.familyPage.thGall;
+      document.getElementById("thPanc").textContent = t.familyPage.thPanc;
+      document.getElementById("thMod").textContent = t.familyPage.thMod;
+
+      document.getElementById("qrBadge").textContent = t.familyPage.qrBadge;
+      document.getElementById("qrSectionTitle").textContent = t.familyPage.qrTitle;
+      document.getElementById("qrSectionDesc").textContent = t.familyPage.qrDesc;
+      document.getElementById("qrInputLabel").textContent = t.familyPage.qrInputLabel;
+      document.getElementById("qrResetCurrentBtn").textContent = t.familyPage.qrResetBtn;
+      document.getElementById("downloadQrBtnText").textContent = t.familyPage.qrDownloadBtn;
+      document.getElementById("copyQrUrlBtnText").textContent = t.familyPage.qrCopyBtn;
+      document.getElementById("qrScanCaption").textContent = t.familyPage.qrScanCaption;
+      updateQrLocalHint();
+
+      document.getElementById("medicalDisclaimerText").textContent = t.disclaimer;
+      document.getElementById("modalEscHint").textContent = t.cardLabels.modalEsc;
+      document.getElementById("closeModalFooterBtn").textContent = t.cardLabels.modalClose;
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderOverviewPage();
+      renderSpleenChecklist();
+      renderDedicatedGatePage("spleen", state.spleenFilter, "spleenDishesGrid", "spleenCountLabel");
+      renderDedicatedGatePage("gallbladder", state.gallFilter, "gallDishesGrid", "gallCountLabel");
+      renderDedicatedGatePage("pancreas", state.pancFilter, "pancDishesGrid", "pancCountLabel");
+      updateGallbladderSliderMeter();
+      updatePlateSimulator();
+      renderSummaryTable();
+      if (state.modalDishId !== null) {
+        openDishModal(state.modalDishId);
+      }
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      renderAll();
+    });
+
+    // =========================================================================
+    // 6. إدارة نافذة إضافة الوجبة المخصصة ومعاينتها الحية
+    // =========================================================================
+    const addDishModal = document.getElementById("addDishModal");
+    const addDishForm = document.getElementById("addDishForm");
+    const customIngredientsInput = document.getElementById("customIngredients");
+
+    function renderQuickIngredientChips() {
+      const container = document.getElementById("ingredientChipsContainer");
+      if (!container) return;
+      const isAr = state.lang === "ar";
+      container.innerHTML = QUICK_INGREDIENT_CHIPS.map((chip) => {
+        const label = isAr ? chip.ar : chip.en;
+        return `
+          <button
+            type="button"
+            data-chip-val="${label}"
+            class="px-2.5 py-1 rounded-full bg-cream hover:bg-sage hover:text-white text-charcoal border border-beige-border text-[11px] font-bold transition cursor-pointer"
+          >
+            + ${label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateLiveEvaluationPreview() {
+      const nameAr = document.getElementById("customNameAr").value.trim() || "وجبة";
+      const nameEn = document.getElementById("customNameEn").value.trim() || "Meal";
+      const ingredients = customIngredientsInput.value.trim();
+      const mealType = document.getElementById("customMealType").value;
+
+      const evalData = analyzeMealAutomatically(nameAr, nameEn, ingredients, mealType);
+      const dLang = evalData[state.lang];
+
+      const overallBadge = document.getElementById("liveOverallBadge");
+      overallBadge.textContent = dLang.overallLabel;
+      overallBadge.className = `text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${getSafetyBadgeStyle(evalData.overallSafety)}`;
+
+      const spBadge = document.getElementById("liveSpBadge");
+      spBadge.textContent = dLang.spleen.badge;
+      spBadge.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-md ${getGatePillClass("spleen", dLang.spleen.category)}`;
+      document.getElementById("liveSpText").textContent = dLang.spleen.text;
+
+      const gbBadge = document.getElementById("liveGbBadge");
+      gbBadge.textContent = dLang.gallbladder.badge;
+      gbBadge.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-md ${getGatePillClass("gallbladder", dLang.gallbladder.category)}`;
+      document.getElementById("liveGbText").textContent = dLang.gallbladder.text;
+
+      const pnBadge = document.getElementById("livePnBadge");
+      pnBadge.textContent = dLang.pancreas.badge;
+      pnBadge.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-md ${getGatePillClass("pancreas", dLang.pancreas.category)}`;
+      document.getElementById("livePnText").textContent = dLang.pancreas.text;
+
+      document.getElementById("liveModText").textContent = dLang.modification;
+    }
+
+    document.getElementById("ingredientChipsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chip-val]");
+      if (!btn) return;
+      const val = btn.dataset.chipVal;
+      const sep = state.lang === "ar" ? "، " : ", ";
+      const current = customIngredientsInput.value.trim();
+      if (!current) {
+        customIngredientsInput.value = val;
+      } else if (!current.toLowerCase().includes(val.toLowerCase())) {
+        customIngredientsInput.value = `${current}${sep}${val}`;
+      }
+      updateLiveEvaluationPreview();
+    });
+
+    document.getElementById("clearIngredientsBtn").addEventListener("click", () => {
+      customIngredientsInput.value = "";
+      updateLiveEvaluationPreview();
+      customIngredientsInput.focus();
+    });
+
+    ["customNameAr", "customNameEn", "customIngredients", "customMealType"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", updateLiveEvaluationPreview);
+      el.addEventListener("change", updateLiveEvaluationPreview);
+    });
+
+    function openAddDishModal() {
+      addDishForm.reset();
+      renderQuickIngredientChips();
+      updateLiveEvaluationPreview();
+      addDishModal.classList.remove("hidden");
+      addDishModal.classList.add("flex");
+      document.getElementById("customNameAr").focus();
+    }
+
+    function closeAddDishModal() {
+      addDishModal.classList.add("hidden");
+      addDishModal.classList.remove("flex");
+    }
+
+    document.getElementById("headerAddDishBtn").addEventListener("click", openAddDishModal);
+    document.getElementById("overviewAddDishBtn").addEventListener("click", openAddDishModal);
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddDishModal);
+    document.getElementById("cancelAddDishBtn").addEventListener("click", closeAddDishModal);
+    addDishModal.addEventListener("click", (e) => {
+      if (e.target === addDishModal) closeAddDishModal();
+    });
+
+    addDishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameAr = document.getElementById("customNameAr").value.trim();
+      const ingredientsRaw = customIngredientsInput.value.trim();
+      if (!nameAr || !ingredientsRaw) return;
+
+      const nameEn = document.getElementById("customNameEn").value.trim() || nameAr;
+      const mealType = document.getElementById("customMealType").value;
+
+      const autoAnalyzed = analyzeMealAutomatically(nameAr, nameEn, ingredientsRaw, mealType);
+
+      const newDish = {
+        id: Date.now(),
+        isCustom: true,
+        ...autoAnalyzed
+      };
+
+      state.customDishes.push(newDish);
+      saveCustomDishes(state.customDishes);
+      closeAddDishModal();
+      switchPage("overview");
+      renderAll();
+    });
+
+    function deleteCustomDish(dishId) {
+      state.customDishes = state.customDishes.filter((d) => d.id !== dishId);
+      saveCustomDishes(state.customDishes);
+      if (state.modalDishId === dishId) {
+        closeDishModal();
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. التنقل بين التبويبات الخمسة
+    // =========================================================================
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const pageSections = document.querySelectorAll(".page-section");
+
+    function switchPage(pageKey) {
+      state.activePage = pageKey;
+      tabButtons.forEach((btn) => {
+        const isSelected = btn.dataset.page === pageKey;
+        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        btn.className = isSelected
+          ? "tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sage text-white shadow-xs cursor-pointer"
+          : "tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer";
+      });
+
+      pageSections.forEach((section) => {
+        if (section.id === `page-${pageKey}`) {
+          section.classList.remove("hidden");
+        } else {
+          section.classList.add("hidden");
+        }
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    document.querySelectorAll("[data-jump-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchPage(btn.dataset.jumpPage);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // =========================================================================
+    // 8. النافذة المنبثقة لتفاصيل الطبق
+    // =========================================================================
+    const modal = document.getElementById("dishDetailModal");
+    const modalDishIllustration = document.getElementById("modalDishIllustration");
+    const modalDishCategory = document.getElementById("modalDishCategory");
+    const modalDishTitle = document.getElementById("modalDishTitle");
+    const modalDishBody = document.getElementById("modalDishBody");
+
+    function openDishModal(dishId) {
+      const dish = getAllDishes().find((d) => d.id === dishId);
+      if (!dish) return;
+      state.modalDishId = dishId;
+
+      const dLang = dish[state.lang];
+      const labels = I18N[state.lang].cardLabels;
+
+      modalDishIllustration.innerHTML = getDishSvgIllustration(dish.svgKey);
+      modalDishCategory.textContent = `${dish.number} • ${dLang.mealLabel} • ${dLang.overallLabel}`;
+      modalDishTitle.textContent = dLang.title;
+
+      modalDishBody.innerHTML = `
+        ${dish.ingredientsText ? `
+          <div class="bg-sage-light/50 border border-sage-border rounded-xl px-3 py-2 text-xs text-charcoal/85">
+            <strong class="text-sage-deep">${state.lang === "ar" ? "المكونات المدخلة:" : "Entered Ingredients:"}</strong> ${dish.ingredientsText}
+          </div>
+        ` : ""}
+        <div class="bg-beige/80 border border-beige-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-sage-deep">${labels.spleenFull}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getGatePillClass("spleen", dLang.spleen.category)}">${dLang.spleen.badge}</span>
+          </div>
+          <p class="text-charcoal/90">${dLang.spleen.text}</p>
+        </div>
+
+        <div class="bg-beige/80 border border-beige-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-sage-deep">${labels.gallFull}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getGatePillClass("gallbladder", dLang.gallbladder.category)}">${dLang.gallbladder.badge}</span>
+          </div>
+          <p class="text-charcoal/90">${dLang.gallbladder.text}</p>
+        </div>
+
+        <div class="bg-beige/80 border border-beige-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-sage-deep">${labels.pancFull}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${getGatePillClass("pancreas", dLang.pancreas.category)}">${dLang.pancreas.badge}</span>
+          </div>
+          <p class="text-charcoal/90">${dLang.pancreas.text}</p>
+        </div>
+
+        <div class="bg-sage-light border border-dashed border-sage rounded-xl p-3">
+          <div class="font-extrabold text-sage-deep mb-0.5">${labels.modTitle}</div>
+          <p class="font-semibold text-charcoal">${dLang.modification}</p>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDishModal() {
+      state.modalDishId = null;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeDishModal);
+    document.getElementById("closeModalFooterBtn").addEventListener("click", closeDishModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeDishModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!modal.classList.contains("hidden")) closeDishModal();
+        if (!addDishModal.classList.contains("hidden")) closeAddDishModal();
+      }
+    });
+
+    // =========================================================================
+    // 9. عرض البطاقات البصرية المختصرة
+    // =========================================================================
+    function getSafetyBadgeStyle(safety) {
+      if (safety === "safe") return "bg-sage-light text-sage-deep border-sage-border";
+      return "bg-amberSoft-light text-amberSoft border-amberSoft-border";
+    }
+
+    function getGatePillClass(gateKey, category) {
+      if (gateKey === "spleen") {
+        if (category === "safe") return "bg-sage-light text-sage-deep border border-sage-border";
+        if (category === "high-caution") return "bg-coralSoft-light text-coralSoft border border-coralSoft-border";
+        return "bg-amberSoft-light text-amberSoft border border-amberSoft-border";
+      }
+      if (gateKey === "gallbladder") {
+        if (category === "light") return "bg-sage-light text-sage-deep border border-sage-border";
+        if (category === "high") return "bg-amberSoft-light text-amberSoft border border-amberSoft-border";
+        return "bg-beige-soft text-charcoal border border-beige-border";
+      }
+      if (category === "stable") return "bg-sage-light text-sage-deep border border-sage-border";
+      if (category === "enzymes") return "bg-amberSoft-light text-amberSoft border border-amberSoft-border";
+      return "bg-beige-soft text-charcoal border border-beige-border";
+    }
+
+    function renderOverviewPage() {
+      const grid = document.getElementById("overviewDishesGrid");
+      const emptyState = document.getElementById("overviewEmptyState");
+      const countLabel = document.getElementById("overviewCountLabel");
+      const t = I18N[state.lang];
+      const allDishes = getAllDishes();
+      const query = state.overviewSearch.trim().toLowerCase();
+
+      const filtered = allDishes.filter((dish) => {
+        const matchSafety =
+          state.overviewSafety === "all" ||
+          (state.overviewSafety === "my-meals" ? dish.isCustom : dish.overallSafety === state.overviewSafety);
+        const matchMeal = state.overviewMeal === "all" || dish.mealType === state.overviewMeal;
+
+        const searchable = [
+          dish.ar.title,
+          dish.ar.modification,
+          dish.en.title,
+          dish.en.modification,
+          dish.ingredientsText || ""
+        ].join(" ").toLowerCase();
+
+        const matchSearch = !query || searchable.includes(query);
+        return matchSafety && matchMeal && matchSearch;
+      });
+
+      countLabel.textContent = t.ovFilters.count(filtered.length, allDishes.length);
+
+      if (filtered.length === 0) {
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((dish) => {
+        const dLang = dish[state.lang];
+        return `
+          <article
+            data-dish-modal="${dish.id}"
+            class="pocket-card border border-beige-border rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-14 h-14 rounded-2xl bg-sage-light/70 border border-sage-border flex items-center justify-center shrink-0">
+                  ${getDishSvgIllustration(dish.svgKey)}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[11px] font-extrabold text-sage-deep">#${dish.number}</span>
+                    <span class="text-[11px] font-bold text-charcoal/80 bg-beige-soft px-2 py-0.5 rounded-full">${dLang.mealLabel}</span>
+                    <span class="text-[11px] font-extrabold border px-2 py-0.5 rounded-full ${getSafetyBadgeStyle(dish.overallSafety)}">${dLang.overallLabel}</span>
+                    ${dish.isCustom ? `<span class="text-[10px] font-extrabold bg-sage text-white px-2 py-0.5 rounded-full">${t.cardLabels.customTag}</span>` : ""}
+                  </div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-charcoal leading-snug truncate">${dLang.title}</h3>
+                </div>
+              </div>
+
+              ${dish.isCustom ? `
+                <button
+                  type="button"
+                  data-delete-dish="${dish.id}"
+                  title="${t.cardLabels.deleteBtn}"
+                  class="no-print px-2.5 py-1 rounded-lg bg-coralSoft-light hover:bg-coralSoft text-coralSoft hover:text-white border border-coralSoft-border text-[11px] font-bold transition shrink-0 cursor-pointer"
+                >
+                  ${t.cardLabels.deleteBtn}
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-beige/85 border border-beige-border/70 rounded-xl p-2">
+                <div class="text-[10px] font-extrabold text-charcoal/70 mb-1">${t.cardLabels.spleenShort}</div>
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight ${getGatePillClass("spleen", dLang.spleen.category)}">
+                  ${dLang.spleen.badge}
+                </span>
+              </div>
+
+              <div class="bg-beige/85 border border-beige-border/70 rounded-xl p-2">
+                <div class="text-[10px] font-extrabold text-charcoal/70 mb-1">${t.cardLabels.gallShort}</div>
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight ${getGatePillClass("gallbladder", dLang.gallbladder.category)}">
+                  ${dLang.gallbladder.badge}
+                </span>
+              </div>
+
+              <div class="bg-beige/85 border border-beige-border/70 rounded-xl p-2">
+                <div class="text-[10px] font-extrabold text-charcoal/70 mb-1">${t.cardLabels.pancShort}</div>
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight ${getGatePillClass("pancreas", dLang.pancreas.category)}">
+                  ${dLang.pancreas.badge}
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-sage-light/85 border border-dashed border-sage/70 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <p class="text-xs font-semibold text-charcoal line-clamp-2">
+                <strong class="text-sage-deep font-extrabold">${t.cardLabels.modTitle}</strong> ${dLang.modification}
+              </p>
+              <span class="no-print text-[11px] font-extrabold text-sage shrink-0 underline">${t.cardLabels.detailsLink}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderDedicatedGatePage(gateKey, filterValue, gridId, countLabelId) {
+      const grid = document.getElementById(gridId);
+      const countLabel = document.getElementById(countLabelId);
+      const t = I18N[state.lang];
+      const allDishes = getAllDishes();
+
+      const pageDict =
+        gateKey === "spleen" ? t.spleenPage : gateKey === "gallbladder" ? t.gallPage : t.pancPage;
+
+      const filtered = allDishes.filter((dish) => {
+        if (filterValue === "all") return true;
+        return dish[state.lang][gateKey].category === filterValue;
+      });
+
+      countLabel.textContent = pageDict.count(filtered.length, allDishes.length);
+
+      grid.innerHTML = filtered.map((dish) => {
+        const dLang = dish[state.lang];
+        const gateData = dLang[gateKey];
+        return `
+          <article
+            data-dish-modal="${dish.id}"
+            class="pocket-card border border-beige-border rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-xl bg-sage-light/60 border border-sage-border flex items-center justify-center shrink-0">
+                  ${getDishSvgIllustration(dish.svgKey)}
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-charcoal/75">#${dish.number} • ${dLang.mealLabel}</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-charcoal truncate">${dLang.title}</h3>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 ${getGatePillClass(gateKey, gateData.category)}">
+                ${gateData.badge}
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-charcoal/90 bg-beige/80 border border-beige-border rounded-xl p-2.5">
+              ${gateData.text}
+            </p>
+
+            <div class="bg-sage-light/85 border border-dashed border-sage/70 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal">
+              <strong class="text-sage-deep font-extrabold">${t.cardLabels.modTitle}</strong> ${dLang.modification}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-delete-dish]");
+      if (delBtn) {
+        e.stopPropagation();
+        deleteCustomDish(Number(delBtn.dataset.deleteDish));
+        return;
+      }
+      const card = e.target.closest("[data-dish-modal]");
+      if (card) {
+        openDishModal(Number(card.dataset.dishModal));
+      }
+    });
+
+    // =========================================================================
+    // 10. ربط الفلاتر الفعالة في جميع الصفحات
+    // =========================================================================
+    function updateButtonGroupStyles(buttons, activeAttrName, activeValue, activeClasses, inactiveClasses) {
+      buttons.forEach((btn) => {
+        btn.className = btn.dataset[activeAttrName] === activeValue ? activeClasses : inactiveClasses;
+      });
+    }
+
+    const ovSafetyBtns = document.querySelectorAll(".ov-safety-btn");
+    const ovMealBtns = document.querySelectorAll(".ov-meal-btn");
+    const ovSearchInput = document.getElementById("overviewSearchInput");
+
+    ovSafetyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.overviewSafety = btn.dataset.overviewSafety;
+        updateButtonGroupStyles(
+          ovSafetyBtns,
+          "overviewSafety",
+          state.overviewSafety,
+          "ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer",
+          "ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+        );
+        renderOverviewPage();
+      });
+    });
+
+    ovMealBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.overviewMeal = btn.dataset.overviewMeal;
+        updateButtonGroupStyles(
+          ovMealBtns,
+          "overviewMeal",
+          state.overviewMeal,
+          "ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-white cursor-pointer",
+          "ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+        );
+        renderOverviewPage();
+      });
+    });
+
+    ovSearchInput.addEventListener("input", (e) => {
+      state.overviewSearch = e.target.value;
+      renderOverviewPage();
+    });
+
+    function resetOverviewFilters() {
+      state.overviewSafety = "all";
+      state.overviewMeal = "all";
+      state.overviewSearch = "";
+      ovSearchInput.value = "";
+      updateButtonGroupStyles(
+        ovSafetyBtns,
+        "overviewSafety",
+        "all",
+        "ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer",
+        "ov-safety-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+      );
+      updateButtonGroupStyles(
+        ovMealBtns,
+        "overviewMeal",
+        "all",
+        "ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sage-deep text-white cursor-pointer",
+        "ov-meal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cream text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+      );
+      renderOverviewPage();
+    }
+
+    document.getElementById("overviewResetBtn").addEventListener("click", resetOverviewFilters);
+    document.getElementById("overviewEmptyResetBtn").addEventListener("click", resetOverviewFilters);
+
+    const spFilterBtns = document.querySelectorAll(".sp-filter-btn");
+    spFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.spleenFilter = btn.dataset.spleenFilter;
+        updateButtonGroupStyles(
+          spFilterBtns,
+          "spleenFilter",
+          state.spleenFilter,
+          "sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer",
+          "sp-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+        );
+        renderDedicatedGatePage("spleen", state.spleenFilter, "spleenDishesGrid", "spleenCountLabel");
+      });
+    });
+
+    const gbFilterBtns = document.querySelectorAll(".gb-filter-btn");
+    gbFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.gallFilter = btn.dataset.gallFilter;
+        updateButtonGroupStyles(
+          gbFilterBtns,
+          "gallFilter",
+          state.gallFilter,
+          "gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer",
+          "gb-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+        );
+        renderDedicatedGatePage("gallbladder", state.gallFilter, "gallDishesGrid", "gallCountLabel");
+      });
+    });
+
+    const pnFilterBtns = document.querySelectorAll(".pn-filter-btn");
+    pnFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pancFilter = btn.dataset.pancFilter;
+        updateButtonGroupStyles(
+          pnFilterBtns,
+          "pancFilter",
+          state.pancFilter,
+          "pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sage text-white cursor-pointer",
+          "pn-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-beige text-charcoal border border-beige-border hover:bg-sage-light cursor-pointer"
+        );
+        renderDedicatedGatePage("pancreas", state.pancFilter, "pancDishesGrid", "pancCountLabel");
+      });
+    });
+
+    // =========================================================================
+    // 11. الأدوات التفاعلية داخل البوابات
+    // =========================================================================
+    function renderSpleenChecklist() {
+      const container = document.getElementById("spleenChecklistContainer");
+      const progress = document.getElementById("spleenChecklistProgress");
+      const t = I18N[state.lang].spleenPage;
+
+      progress.textContent = t.progress(state.checkedItems.size, SPLEEN_CHECKLIST_ITEMS.length);
+
+      container.innerHTML = SPLEEN_CHECKLIST_ITEMS.map((item) => {
+        const isChecked = state.checkedItems.has(item.id);
+        return `
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
+            isChecked
+              ? "bg-sage-light border-sage text-charcoal"
+              : "bg-cream border-beige-border text-charcoal hover:bg-sage-light/40"
+          }">
+            <input
+              type="checkbox"
+              data-checklist-id="${item.id}"
+              ${isChecked ? "checked" : ""}
+              class="w-4 h-4 accent-[#6B8E78] cursor-pointer shrink-0"
+            />
+            <span class="text-xs ${isChecked ? "font-bold" : "font-medium"}">
+              ${item[state.lang]}
+            </span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("spleenChecklistContainer").addEventListener("change", (e) => {
+      const id = e.target.dataset.checklistId;
+      if (!id) return;
+      if (e.target.checked) state.checkedItems.add(id);
+      else state.checkedItems.delete(id);
+      renderSpleenChecklist();
+    });
+
+    document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+      state.checkedItems.clear();
+      renderSpleenChecklist();
+    });
+
+    // مقياس العبء الدهني التفاعلي (Slider) في بوابة المرارة
+    const fatLoadSlider = document.getElementById("fatLoadSlider");
+    const fatMeterFeedback = document.getElementById("fatMeterFeedback");
+    const gbFatMeterScore = document.getElementById("gbFatMeterScore");
+
+    function updateGallbladderSliderMeter() {
+      const isAr = state.lang === "ar";
+      const val = Number(fatLoadSlider.value);
+      state.fatSliderLevel = val;
+
+      if (val === 1) {
+        gbFatMeterScore.textContent = isAr ? "المستوى: خفيف (مثالي)" : "Level: Low Fat (Ideal)";
+        fatMeterFeedback.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-sage-light border-sage";
+        fatMeterFeedback.innerHTML = isAr
+          ? "<strong class='text-sage-deep'>استجابة مريحة:</strong> الدهون الخفيفة (مثل المشوي أو المسلوقة أو الألبان قليلة الدسم) تتوافق مع التنقيط الصفراوي المستمر دون مغص أو إسهال دهني."
+          : "<strong class='text-sage-deep'>Comfortable Response:</strong> Light fats (baked, steamed, or low-fat dairy) match continuous bile dripping smoothly without cramps.";
+      } else if (val === 2) {
+        gbFatMeterScore.textContent = isAr ? "المستوى: معتدل (وزّع الحصة)" : "Level: Moderate (Mini-Meal)";
+        fatMeterFeedback.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-amberSoft-light border-amberSoft-border";
+        fatMeterFeedback.innerHTML = isAr
+          ? "<strong class='text-amberSoft'>تنبيه التوزيع:</strong> الدهون المعتدلة (مثل ملعقة زيت زيتون أو لبنة كاملة الدسم) مقبولة فقط ضمن وجبة صغيرة واحدة، وتجنب جمع مصدرين دهنيين معاً."
+          : "<strong class='text-amberSoft'>Portion Alert:</strong> Moderate fats (e.g., 1 tsp olive oil or regular labneh) are tolerated only in a small mini-meal; avoid stacking fat sources.";
+      } else {
+        gbFatMeterScore.textContent = isAr ? "المستوى: مرتفع / مقلي (تجنب)" : "Level: High / Fried (Avoid)";
+        fatMeterFeedback.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-coralSoft-light border-coralSoft-border";
+        fatMeterFeedback.innerHTML = isAr
+          ? "<strong class='text-coralSoft'>عبء يتجاوز السعة الصفراوية:</strong> المقليات والسمن والقشطة تتدفق للأمعاء دون تركيز صفراوي كافٍ، مما يسبب مغصاً أو برازاً دهنياً. استبدل القلي بالشوي."
+          : "<strong class='text-coralSoft'>Exceeds Bile Capacity:</strong> Fried foods, ghee, and cream enter the gut without concentrated bile, causing cramps or oily stools. Switch to baking.";
+      }
+    }
+
+    fatLoadSlider.addEventListener("input", updateGallbladderSliderMeter);
+
+    // محاكي الطبق الصغير وتوقيت الإنزيمات في بوابة البنكرياس
+    const simCarbs = document.getElementById("simCarbsSelect");
+    const simProtein = document.getElementById("simProteinSelect");
+    const simVeg = document.getElementById("simVegSelect");
+    const simEnzyme = document.getElementById("simEnzymeSelect");
+    const simResult = document.getElementById("plateSimulatorResult");
+
+    function updatePlateSimulator() {
+      const isAr = state.lang === "ar";
+      const carbs = simCarbs.value;
+      const protein = simProtein.value;
+      const veg = simVeg.value;
+      const enz = simEnzyme.value;
+
+      if (enz === "forgotten") {
+        simResult.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-coralSoft-light border-coralSoft-border";
+        simResult.innerHTML = isAr
+          ? "<strong class='text-coralSoft'>تنبيه الإنزيمات:</strong> تناول كبسولات الإنزيمات (PERT) مع أول لقمة ضروري لمنع الغازات وسوء الهضم."
+          : "<strong class='text-coralSoft'>Enzyme Timing Alert:</strong> Take PERT capsules with the first bite to prevent gas and malabsorption.";
+        return;
+      }
+
+      if (carbs === "small" && protein === "present" && veg === "cooked") {
+        simResult.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-sage-light border-sage";
+        simResult.innerHTML = isAr
+          ? "<strong class='text-sage-deep'>طبق متوازن:</strong> نشويات صغيرة + بروتين + خضار مطهو + إنزيمات أول لقمة = سكر مستقر وهضم مريح."
+          : "<strong class='text-sage-deep'>Balanced Mini-Plate:</strong> Small carbs + lean protein + cooked veggies + first-bite PERT = steady glucose.";
+      } else {
+        simResult.className = "rounded-xl p-3 text-xs sm:text-sm text-charcoal border bg-amberSoft-light border-amberSoft-border";
+        simResult.innerHTML = isAr
+          ? "<strong class='text-amberSoft'>تعديل مقترح:</strong> صغّر حصة النشويات، أضف بروتيناً لطيفاً، وفضّل الخضار المطهو."
+          : "<strong class='text-amberSoft'>Suggested Adjustment:</strong> Reduce carb portion, pair with lean protein, and choose cooked veggies.";
+      }
+    }
+
+    [simCarbs, simProtein, simVeg, simEnzyme].forEach((el) => {
+      el.addEventListener("change", updatePlateSimulator);
+    });
+
+    // =========================================================================
+    // 12. جدول ملخص الجيب وأزرار الطباعة ورمز QR Code
+    // =========================================================================
+    function renderSummaryTable() {
+      const tbody = document.getElementById("summaryPocketTableBody");
+      const allDishes = getAllDishes();
+      tbody.innerHTML = allDishes.map((d) => {
+        const dLang = d[state.lang];
+        return `
+          <tr class="hover:bg-beige/60">
+            <td class="p-2.5 font-extrabold text-sage-deep">${d.number}</td>
+            <td class="p-2.5 font-bold text-charcoal">${dLang.title}</td>
+            <td class="p-2.5 text-charcoal/85">${dLang.spleen.badge}</td>
+            <td class="p-2.5 text-charcoal/85">${dLang.gallbladder.badge}</td>
+            <td class="p-2.5 text-charcoal/85">${dLang.pancreas.badge}</td>
+            <td class="p-2.5 font-semibold text-sage-deep">${dLang.modification}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("globalPrintBtn").addEventListener("click", () => window.print());
+    document.getElementById("familyPrintBtn").addEventListener("click", () => window.print());
+
+    const qrUrlInput = document.getElementById("qrUrlInput");
+    const qrActiveUrlDisplay = document.getElementById("qrActiveUrlDisplay");
+    const portalQrCanvas = document.getElementById("portalQrCanvas");
+    const qrLocalHint = document.getElementById("qrLocalHint");
+    const qrActionStatus = document.getElementById("qrActionStatus");
+
+    function getDefaultPortalUrl() {
+      const current = window.location.href || "";
+      if (current.startsWith("http://") || current.startsWith("https://")) {
+        return current;
+      }
+      return current || "https://3-gate-plate-filter.example.com";
+    }
+
+    function updateQrLocalHint() {
+      const val = (qrUrlInput.value || "").trim();
+      const isHosted = val.startsWith("http://") || val.startsWith("https://");
+      if (isHosted) {
+        qrLocalHint.classList.add("hidden");
+      } else {
+        qrLocalHint.classList.remove("hidden");
+        qrLocalHint.textContent = I18N[state.lang].familyPage.qrLocalHint;
+      }
+    }
+
+    function renderPortalQrCode(urlValue) {
+      const targetUrl = (urlValue || "").trim() || getDefaultPortalUrl();
+      qrActiveUrlDisplay.textContent = targetUrl;
+      updateQrLocalHint();
+
+      if (typeof QRious !== "undefined") {
+        new QRious({
+          element: portalQrCanvas,
+          value: targetUrl,
+          size: 172,
+          level: "M",
+          background: "#FFFDF9",
+          foreground: "#2C3530",
+          padding: 8
+        });
+      }
+    }
+
+    qrUrlInput.value = getDefaultPortalUrl();
+    renderPortalQrCode(qrUrlInput.value);
+
+    qrUrlInput.addEventListener("input", (e) => renderPortalQrCode(e.target.value));
+    document.getElementById("qrResetCurrentBtn").addEventListener("click", () => {
+      qrUrlInput.value = getDefaultPortalUrl();
+      renderPortalQrCode(qrUrlInput.value);
+    });
+
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
+      const dataUrl = portalQrCanvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "3-Gate-Plate-Filter-QR.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      qrActionStatus.textContent = I18N[state.lang].familyPage.qrDownloadedMsg;
+      setTimeout(() => { qrActionStatus.textContent = ""; }, 3000);
+    });
+
+    document.getElementById("copyQrUrlBtn").addEventListener("click", () => {
+      const textToCopy = qrUrlInput.value.trim();
+      const tempInput = document.createElement("input");
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      qrActionStatus.textContent = I18N[state.lang].familyPage.qrCopiedMsg;
+      setTimeout(() => { qrActionStatus.textContent = ""; }, 3000);
+    });
+
+    // التشغيل الأولي
+    renderAll();
+  </script>
+</body>
+</html>
